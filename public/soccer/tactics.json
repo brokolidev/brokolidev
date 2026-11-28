@@ -4,32 +4,32 @@
     {
       "id": "goalkeeper-return-wide-combination",
       "title": "Goalkeeper return & wide combination",
-      "summary": "Draw the press, connect with a wide striker, and release the midfielder running beyond.",
+      "summary": "Draw the press, use the wide outlet, then recycle when the midfielder’s run is marked.",
       "format": "6v6",
       "formation": "2-2-1",
       "category": "Build-up",
-      "duration": 11,
+      "duration": 13,
       "tags": [
         "One-touch",
         "Wide support",
-        "Third-player run"
+        "Recycle under pressure"
       ],
-      "overview": "Use the goalkeeper to reset when D1 is pressed. M1 drops to receive, M2 offers close support, and ST provides a wide outlet. M1’s immediate forward run turns a safe passing sequence into a chance to finish.",
+      "overview": "D1 returns to the goalkeeper under pressure. M1 drops, sets M2 first time, and runs diagonally forward. Defender 4 tracks M1 while defender 5 closes ST. Rather than force a covered pass, ST returns to the supporting M2. M2 carries inside; only when defender 4 steps toward the ball does M1 change direction behind the marker for the final pass.",
       "cues": [
         {
-          "role": "M1 · Set and run",
-          "text": "Check your shoulder before receiving. Set the ball to M2 with one touch, then accelerate forward immediately."
+          "role": "M1 · Run, then change direction",
+          "text": "Set M2 first time and run immediately toward the far side. If 4 tracks you, keep the defender occupied. Make the second run only when 4 turns toward the ball."
         },
         {
-          "role": "M2 · Support and release",
-          "text": "Move closer to M1 at an angle. Scan for ST before the ball arrives and release the pass before the marker closes."
+          "role": "M2 · Stay available",
+          "text": "Support close to M1, then follow the pass to ST from a diagonal position behind. Receive the return, change the angle, and pass forward only after the marker commits."
         },
         {
-          "role": "ST · Stretch and connect",
-          "text": "Pull wide to receive to feet. Open your body toward the pitch and connect with M1’s run."
+          "role": "ST · Read the cover",
+          "text": "Receive wide and check M1. With 4 covering the run and 5 pressing you, return to M2 instead of threading a blocked pass."
         }
       ],
-      "note": "Illustrative timing against one defensive response. Use the return pass again if a passing lane closes.",
+      "note": "This animation shows defender 4 stepping toward the ball after the return. If 4 stays with M1, keep possession through M2 and the defenders; do not force the final pass.",
       "tracks": [
         {
           "name": "GK",
@@ -42,6 +42,11 @@
             ],
             [
               11,
+              8,
+              32
+            ],
+            [
+              13,
               8,
               32
             ]
@@ -70,6 +75,11 @@
               11,
               30,
               16
+            ],
+            [
+              13,
+              30,
+              16
             ]
           ]
         },
@@ -89,6 +99,11 @@
             ],
             [
               11,
+              30,
+              48
+            ],
+            [
+              13,
               30,
               48
             ]
@@ -129,24 +144,34 @@
               30
             ],
             [
-              8,
-              65,
-              29
+              7.8,
+              62,
+              21
             ],
             [
-              9.1,
-              78,
-              30
+              8.6,
+              66,
+              20
             ],
             [
-              9.6,
-              82,
-              28
+              9.3,
+              70,
+              10
             ],
             [
-              11,
-              86,
-              29
+              10.8,
+              81,
+              12
+            ],
+            [
+              11.3,
+              85,
+              16
+            ],
+            [
+              13,
+              89,
+              20
             ]
           ]
         },
@@ -185,14 +210,34 @@
               39
             ],
             [
-              7.5,
-              51,
-              40
+              6.8,
+              46,
+              48
             ],
             [
-              11,
+              7.8,
+              48,
+              49
+            ],
+            [
+              8.8,
+              55,
+              39
+            ],
+            [
+              9.1,
+              55,
+              39
+            ],
+            [
+              10.8,
               64,
-              42
+              35
+            ],
+            [
+              13,
+              72,
+              35
             ]
           ]
         },
@@ -226,19 +271,24 @@
               56
             ],
             [
-              7.2,
+              7.1,
               60,
               56
             ],
             [
-              9.1,
-              70,
-              54
+              8.8,
+              64,
+              53
             ],
             [
-              11,
-              78,
-              49
+              10.8,
+              74,
+              47
+            ],
+            [
+              13,
+              83,
+              41
             ]
           ]
         },
@@ -252,29 +302,34 @@
               32
             ],
             [
-              7.2,
+              7.1,
               92,
               35
             ],
             [
               9.1,
-              92,
-              29
-            ],
-            [
-              9.6,
-              92,
-              27
-            ],
-            [
-              10.3,
               94,
-              25
+              30
             ],
             [
-              11,
+              10.8,
+              93,
+              20
+            ],
+            [
+              11.3,
+              92,
+              16
+            ],
+            [
+              12.1,
               94,
-              25
+              18
+            ],
+            [
+              13,
+              94,
+              18
             ]
           ]
         },
@@ -316,6 +371,11 @@
               11,
               43,
               28
+            ],
+            [
+              13,
+              43,
+              28
             ]
           ]
         },
@@ -349,14 +409,24 @@
               26
             ],
             [
-              7.5,
-              49,
-              32
+              7.8,
+              47,
+              27
             ],
             [
-              11,
-              57,
-              33
+              9.1,
+              51,
+              30
+            ],
+            [
+              10.8,
+              60,
+              30
+            ],
+            [
+              13,
+              68,
+              30
             ]
           ]
         },
@@ -386,18 +456,33 @@
             ],
             [
               5.85,
-              45,
-              34
+              44,
+              35
             ],
             [
-              7.5,
-              51,
+              6.8,
+              43,
               42
             ],
             [
-              11,
-              63,
+              7.8,
+              43,
               45
+            ],
+            [
+              8.8,
+              48,
+              43
+            ],
+            [
+              10.8,
+              59,
+              41
+            ],
+            [
+              13,
+              66,
+              40
             ]
           ]
         },
@@ -421,24 +506,44 @@
               23
             ],
             [
-              5.85,
-              61,
-              16
+              5.7,
+              62,
+              27
             ],
             [
-              7.5,
-              67,
-              12
+              6.8,
+              55,
+              35
             ],
             [
-              8.3,
-              72,
-              20
+              7.8,
+              65,
+              26
             ],
             [
-              11,
-              77,
-              23
+              8.6,
+              69,
+              25
+            ],
+            [
+              9,
+              70,
+              32
+            ],
+            [
+              10.8,
+              78,
+              25
+            ],
+            [
+              11.3,
+              81,
+              24
+            ],
+            [
+              13,
+              85,
+              25
             ]
           ]
         },
@@ -462,19 +567,34 @@
               49
             ],
             [
-              7.2,
-              70,
+              6.8,
+              67,
+              53
+            ],
+            [
+              7.1,
+              66,
               55
             ],
             [
-              9.1,
-              75,
-              50
+              7.8,
+              62,
+              52
             ],
             [
-              11,
+              8.8,
+              65,
+              49
+            ],
+            [
+              10.8,
+              72,
+              44
+            ],
+            [
+              13,
               80,
-              42
+              40
             ]
           ]
         }
@@ -541,27 +661,39 @@
           ]
         },
         {
-          "s": 7.2,
-          "e": 9.1,
+          "s": 7.1,
+          "e": 7.8,
           "a": [
             60,
             56
           ],
           "b": [
-            78,
-            30
+            48,
+            49
           ]
         },
         {
-          "s": 9.6,
-          "e": 10.3,
+          "s": 9.1,
+          "e": 10.8,
           "a": [
-            82,
-            28
+            55,
+            39
+          ],
+          "b": [
+            81,
+            12
+          ]
+        },
+        {
+          "s": 11.3,
+          "e": 12.1,
+          "a": [
+            85,
+            16
           ],
           "b": [
             101,
-            36
+            38
           ]
         }
       ],
@@ -598,23 +730,38 @@
         },
         {
           "time": 6.8,
-          "title": "Receive and look inside",
-          "description": "ST receives in a wide position and looks for M1’s forward run."
+          "title": "4 tracks M1; 5 presses ST",
+          "description": "The direct pass to M1 is covered. ST stays wide and sees M2 supporting behind."
         },
         {
-          "time": 7.2,
-          "title": "Connect with the runner",
-          "description": "ST plays diagonally into the path of M1, who is already moving beyond midfield."
+          "time": 7.1,
+          "title": "Return instead of forcing it",
+          "description": "ST returns to M2. M1 keeps moving toward the far side and draws 4 with him."
+        },
+        {
+          "time": 7.8,
+          "title": "Change the passing angle",
+          "description": "M2 takes the return inside. M1 waits for the marker’s response instead of asking for a covered pass."
+        },
+        {
+          "time": 8.6,
+          "title": "Read the marker’s turn",
+          "description": "Here, 4 steps toward the ball. M1 changes direction behind the marker. If 4 stays with M1, recycle again."
         },
         {
           "time": 9.1,
-          "title": "Finish the move",
-          "description": "M1 takes a forward touch and shoots across the goalkeeper."
+          "title": "Release the second run",
+          "description": "With the marker committed and a clear lane, M2 passes into M1’s new run."
         },
         {
-          "time": 10.3,
-          "title": "Goal",
-          "description": "The move ends with M1 finishing after the goalkeeper return and wide combination."
+          "time": 10.8,
+          "title": "Finish across the goalkeeper",
+          "description": "M1 receives in space, takes a forward touch, and shoots across the committed goalkeeper."
+        },
+        {
+          "time": 12.1,
+          "title": "Goal after recycling",
+          "description": "The chance comes from the return pass and a changed angle, not from forcing ST’s first option."
         }
       ],
       "phases": [
@@ -623,16 +770,16 @@
           "label": "Reset"
         },
         {
-          "time": 4,
-          "label": "Support"
-        },
-        {
           "time": 5,
           "label": "Combine"
         },
         {
-          "time": 7.2,
-          "label": "Finish"
+          "time": 6.8,
+          "label": "Read & return"
+        },
+        {
+          "time": 8.6,
+          "label": "New angle"
         }
       ],
       "trails": [
@@ -699,7 +846,7 @@
         },
         {
           "start": 5,
-          "end": 9.1,
+          "end": 8.6,
           "player": 3,
           "points": [
             [
@@ -715,12 +862,65 @@
               30
             ],
             [
-              65,
-              29
+              62,
+              21
             ],
             [
-              78,
-              30
+              66,
+              20
+            ]
+          ]
+        },
+        {
+          "start": 8.6,
+          "end": 10.8,
+          "player": 3,
+          "points": [
+            [
+              66,
+              20
+            ],
+            [
+              70,
+              10
+            ],
+            [
+              81,
+              12
+            ]
+          ]
+        },
+        {
+          "start": 5.55,
+          "end": 7.8,
+          "player": 4,
+          "points": [
+            [
+              38,
+              39
+            ],
+            [
+              46,
+              48
+            ],
+            [
+              48,
+              49
+            ]
+          ]
+        },
+        {
+          "start": 7.8,
+          "end": 9.1,
+          "player": 4,
+          "points": [
+            [
+              48,
+              49
+            ],
+            [
+              55,
+              39
             ]
           ]
         }
@@ -748,12 +948,17 @@
         },
         {
           "start": 6.8,
-          "end": 7.2,
+          "end": 7.1,
           "player": 5
         },
         {
-          "start": 9.1,
-          "end": 9.6,
+          "start": 7.8,
+          "end": 9.1,
+          "player": 4
+        },
+        {
+          "start": 10.8,
+          "end": 11.3,
           "player": 3
         }
       ],
@@ -762,6 +967,12 @@
         "end": 5.55,
         "from": 4,
         "to": 5
+      },
+      "marking": {
+        "start": 5.7,
+        "end": 9,
+        "defender": 10,
+        "attacker": 3
       }
     }
   ]

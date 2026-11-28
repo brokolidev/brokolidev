@@ -48,7 +48,27 @@ test('wide combination retains the agreed receiving and running sequence', () =>
     assert.ok(distance(5) < distance(4.4), 'M2 supports closer');
     assert.ok(position(st.keys, 5.55)[1] > 50, 'ST pulls wide');
     assert.deepEqual(tactic.passes[4].b, position(st.keys, tactic.passes[4].e), 'Pass to ST feet');
-    assert.deepEqual(tactic.passes[5].b, position(m1.keys, tactic.passes[5].e), 'ST finds M1');
+    assert.deepEqual(tactic.passes[5].b, position(m2.keys, tactic.passes[5].e), 'ST returns to M2 when M1 is covered');
+    assert.deepEqual(tactic.passes[6].b, position(m1.keys, tactic.passes[6].e), 'M2 finds the second run');
+});
+
+test('defender 4 covers the first run before reacting to M2 and losing the second run', () => {
+    const tactic = catalog.tactics[0];
+    const m1 = tactic.tracks[3], defender = tactic.tracks[10];
+    for (const time of [6.8, 7.8, 8.6]) {
+        const a = position(m1.keys, time), b = position(defender.keys, time);
+        assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < 8, '4 must stay close to M1');
+    }
+    // At ST's first touch, 4 is between ST and M1, covering the direct pass.
+    const from = position(tactic.tracks[5].keys, 6.8), to = position(m1.keys, 6.8);
+    const marker = position(defender.keys, 6.8);
+    const dx = to[0] - from[0], dy = to[1] - from[1];
+    const u = ((marker[0] - from[0]) * dx + (marker[1] - from[1]) * dy) / (dx * dx + dy * dy);
+    assert.ok(u > 0 && u < 1);
+    assert.ok(Math.hypot(marker[0] - from[0] - u * dx, marker[1] - from[1] - u * dy) < 3);
+    assert.ok(position(defender.keys, 9)[1] > position(defender.keys, 8.6)[1], '4 steps toward the ball');
+    assert.ok(position(m1.keys, 9.3)[1] < position(m1.keys, 8.6)[1], 'M1 changes direction behind 4');
+    assert.ok(tactic.passes[6].s >= 9, 'M2 waits until the marker has committed');
 });
 
 test('moving passes avoid opponent markers at mobile and desktop sizes', () => {

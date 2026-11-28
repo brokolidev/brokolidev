@@ -53,8 +53,8 @@
                     <label class="fb-toggle"><input type="checkbox" data-lanes checked> Movement paths</label>
                 </div>
                 <div class="fb-pitch-wrap"><div class="fb-pitch-heading"><span data-shape>2-2-1 SHAPE</span><span>ATTACKING RIGHT</span></div><canvas data-pitch role="img" aria-label="Animated soccer tactic, with blue teammates, red opponents, and a soccer ball following the passing sequence.">Use the sequence and coaching cues below for a text description of this tactic.</canvas></div>
-                <div class="fb-playback"><label class="fb-sr-only" for="tactic-time">Animation position</label><input id="tactic-time" type="range" min="0" max="11" step="0.01" value="0"><output data-clock for="tactic-time">0.0 / 11.0 s</output></div>
-                <div class="fb-legend"><span><i class="fb-dot fb-blue"></i> Our team</span><span><i class="fb-dot fb-red"></i> Opponents</span><span><i class="fb-pass-line"></i> Pass</span><span><i class="fb-run-line"></i> Movement</span></div>
+                <div class="fb-playback"><label class="fb-sr-only" for="tactic-time">Animation position</label><input id="tactic-time" type="range" min="0" max="{{ $catalog['tactics'][0]['duration'] }}" step="0.01" value="0"><output data-clock for="tactic-time">0.0 / {{ number_format($catalog['tactics'][0]['duration'], 1) }} s</output></div>
+                <div class="fb-legend"><span><i class="fb-dot fb-blue"></i> Our team</span><span><i class="fb-dot fb-red"></i> Opponents</span><span><i class="fb-pass-line"></i> Pass</span><span><i class="fb-run-line"></i> Movement</span><span><i class="fb-mark-line"></i> Marking</span></div>
             </div>
             <div class="fb-phases" data-phases aria-label="Jump to a phase"></div>
             <div class="fb-scene" aria-live="polite" aria-atomic="true"><strong data-scene-title></strong><p data-scene-description></p></div>
