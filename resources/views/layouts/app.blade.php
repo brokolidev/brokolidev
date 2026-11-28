@@ -163,14 +163,15 @@
     <!-- Header / Navbar -->
     <header class="relative z-50">
         <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 pt-6">
-            <div class="mx-auto @yield('content_container_class', 'max-w-2xl lg:max-w-4xl') flex items-center justify-between">
+            <div class="mx-auto @yield('content_container_class', 'max-w-2xl lg:max-w-4xl') flex flex-wrap gap-y-3 items-center justify-between">
                 <!-- Brand / Logo -->
                 <a href="/" class="group flex items-center text-zinc-900 dark:text-zinc-100 font-bold text-base tracking-tight transition-opacity duration-200 hover:opacity-80">
                     <span>brokoli<span class="text-teal-600 dark:text-teal-400 font-semibold">.dev</span></span>
                 </a>
 
                 <!-- Navigation Links & Theme Toggle -->
-                <nav class="flex items-center gap-1.5 sm:gap-2">
+                <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Main navigation">
+                    <a href="/soccer" @if(request()->is('soccer*')) aria-current="page" @endif class="px-3 py-1.5 rounded-lg text-xs {{ request()->is('soccer*') ? 'font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-500/30' : 'font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80' }} transition-all duration-200">Soccer</a>
                     <a href="/utils" class="px-3 py-1.5 rounded-lg text-xs {{ request()->is('utils*') ? 'font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-500/30 shadow-2xs' : 'font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80' }} transition-all duration-200">
                         <span class="inline-flex items-center gap-1"><span>Utils</span><span class="text-amber-500 text-[10px]">⚡</span></span>
                     </a>

@@ -31,6 +31,14 @@ $pages = [
             __DIR__ . '/../dist/utils.html',
         ],
     ],
+    [
+        'url' => '/soccer',
+        'view' => 'soccer.index',
+        'outputs' => [
+            __DIR__ . '/../dist/soccer/index.html',
+            __DIR__ . '/../dist/soccer.html',
+        ],
+    ],
 ];
 
 config(['app.url' => 'https://brokolidev.com']);
@@ -50,6 +58,13 @@ foreach ($pages as $page) {
         }
         file_put_contents($outputPath, $html);
         echo "Rendered [{$page['view']}] to {$outputPath}\n";
+    }
+}
+
+// Keep the playbook self-contained in both local and CI static exports.
+foreach (glob(__DIR__ . '/../public/soccer/*') as $asset) {
+    if (is_file($asset)) {
+        copy($asset, __DIR__ . '/../dist/soccer/' . basename($asset));
     }
 }
 

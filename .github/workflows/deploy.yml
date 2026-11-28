@@ -33,6 +33,7 @@ jobs:
       - name: Install frontend dependencies and build assets
         run: |
           bun install --frozen-lockfile
+          bun run test:soccer
           bun run build
 
       - name: Export Static Site (SSG)

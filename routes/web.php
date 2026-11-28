@@ -35,6 +35,8 @@ Route::get('/utils', function () {
     return view('utils.index');
 })->name('utils.index');
 
+Route::view('/soccer', 'soccer.index')->name('soccer.index');
+
 /**
  * Articles
  */
@@ -74,6 +76,10 @@ Route::get('/sitemap.xml', function () {
     $xml .= '<changefreq>weekly</changefreq>';
     $xml .= '<priority>0.9</priority>';
     $xml .= '</url>';
+
+    // Soccer playbook
+    $xml .= '<url><loc>' . htmlspecialchars($baseUrl . '/soccer') . '</loc>';
+    $xml .= '<changefreq>weekly</changefreq><priority>0.8</priority></url>';
 
     // Articles Index
     $xml .= '<url>';
