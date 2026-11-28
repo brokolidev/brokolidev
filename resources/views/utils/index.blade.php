@@ -4,6 +4,8 @@
 @section('meta_description', 'Fast, 100% private developer utilities running completely in your browser. JSON Formatter, Base64 Encoder/Decoder, Cron Parser, Code Diff, JWT Debugger, URL Parser, and What Is My IP.')
 @section('meta_keywords', 'what is my ip, my public ip, ip address lookup, json formatter, json validator, base64 decode, base64 encode, cron expression generator, crontab explainer, text diff checker, code compare, jwt debugger, jwt decode, url parser, developer tools, free online tools, brokolidev')
 @section('canonical_url', 'https://brokolidev.com/utils')
+@section('og_image', 'https://brokolidev.com/img/social/utils-v1.png')
+@section('og_image_alt', 'Developer utilities: JSON, Base64, Cron, Diff, JWT, URLs, and IP lookup')
 
 @section('og_title', 'Free Online Developer Tools ⚡ - 100% Client-Side Private')
 @section('og_description', 'Fast, privacy-first developer utilities running 100% inside your browser. JSON, Base64, Cron, Diff, JWT, URL Parser, and Public IP Lookup.')

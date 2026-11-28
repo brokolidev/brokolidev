@@ -22,8 +22,8 @@
     <meta property="og:title" content="@yield('og_title', 'Ted Choi - Software Engineer | Full-Stack & AI-Assisted Developer')">
     <meta property="og:description" content="@yield('og_description', 'Ted Choi is a Software Engineer based in Calgary with 10+ years of experience specializing in full-stack web development, PHP/Laravel, Node.js/NestJS, Docker, cloud infrastructure, and AI-first engineering.')">
     <meta property="og:url" content="@yield('canonical_url', url()->current())">
-    <meta property="og:image" content="@yield('og_image', asset('/img/profile.png'))">
-    <meta property="og:image:alt" content="@yield('og_image_alt', 'Ted Choi - Software Engineer')">
+    <meta property="og:image" content="@yield('og_image', 'https://brokolidev.com/img/social/home-v1.png')">
+    <meta property="og:image:alt" content="@yield('og_image_alt', 'Ted Choi - Software engineering portfolio')">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ko_KR">
 
@@ -31,7 +31,8 @@
     <meta name="twitter:card" content="@yield('twitter_card', 'summary_large_image')">
     <meta name="twitter:title" content="@yield('og_title', 'Ted Choi - Software Engineer | Full-Stack & AI-Assisted Developer')">
     <meta name="twitter:description" content="@yield('og_description', 'Ted Choi is a Software Engineer based in Calgary with 10+ years of experience specializing in full-stack web development, PHP/Laravel, Node.js/NestJS, Docker, cloud infrastructure, and AI-driven solutions.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('/img/profile.png'))">
+    <meta name="twitter:image" content="@yield('og_image', 'https://brokolidev.com/img/social/home-v1.png')">
+    <meta name="twitter:image:alt" content="@yield('og_image_alt', 'Ted Choi - Software engineering portfolio')">
     <meta name="twitter:creator" content="@brokolidev">
 
     <!-- Favicons & Manifest -->
