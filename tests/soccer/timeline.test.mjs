@@ -35,9 +35,9 @@ test('catalog entries have unique, link-safe IDs and complete timelines', () => 
     }
 });
 
-test('the requested GK–M1–M2–ST–M2 sequence finishes with M2', () => {
+test('the requested GK–M1–M2–ST–M1 sequence finishes with M1', () => {
     const t = catalog.tactics[0];
-    assert.deepEqual(t.passes.map(p => [p.from, p.to]), [[0,1],[1,0],[0,3],[3,4],[4,5],[5,4],[4,'goal']]);
+    assert.deepEqual(t.passes.map(p => [p.from, p.to]), [[0,1],[1,0],[0,3],[3,4],[4,5],[5,3],[3,'goal']]);
     for (const p of t.passes) {
         assert.deepEqual(p.a, position(t.tracks[p.from].keys, p.s));
         if (p.to !== 'goal') assert.deepEqual(p.b, position(t.tracks[p.to].keys, p.e));
@@ -49,8 +49,14 @@ test('the requested GK–M1–M2–ST–M2 sequence finishes with M2', () => {
     const gap = time => Math.hypot(...position(t.tracks[3].keys,time).map((v,i)=>v-position(t.tracks[4].keys,time)[i]));
     assert.ok(gap(5.2)<gap(3.4), 'M2 supports closer to M1');
     for(const i of [3,4]) assert.ok(position(t.tracks[i].keys,5.2)[0]<position(t.tracks[i].keys,3.4)[0], 'Both midfielders drop');
-    assert.ok(position(t.tracks[4].keys,7.3)[0]>position(t.tracks[4].keys,6.1)[0]+10, 'M2 already running before ST receives');
-    assert.ok(position(t.tracks[4].keys,9.6)[0]>position(t.tracks[11].keys,9.6)[0], 'M2 receives ahead of recovering marker');
+    assert.ok(position(t.tracks[4].keys,7.3)[0]>position(t.tracks[4].keys,6.1)[0]+8, 'M2 already running before ST receives');
+    assert.ok(position(t.tracks[3].keys,9.6)[0]>position(t.tracks[8].keys,9.6)[0], 'M1 receives ahead of recovering marker');
+    assert.deepEqual(position(t.tracks[3].keys,8.7),position(t.tracks[5].keys,0),'M1 runs through ST’s original position');
+    for(const time of [8.5,9.6]) {
+        const st=position(t.tracks[5].keys,time);
+        assert.ok(position(t.tracks[3].keys,time)[1]>st[1],'M1 runs right of ST in the attacking direction');
+        assert.ok(position(t.tracks[4].keys,time)[1]<st[1],'M2 crosses left of ST');
+    }
 });
 
 test('all five players remain assigned a marker, including D2 and the running M2', () => {
