@@ -2,7 +2,8 @@
 
 @section('title', 'Soccer Tactics | Animated Playbook - brokolidev')
 @section('meta_description', 'An animated soccer playbook. Explore small-sided build-up patterns, player movements, passing sequences, and coaching cues.')
-@section('canonical_url', 'https://brokolidev.com/soccer')
+@section('canonical_url', request()->is('soccer/playbook') ? 'https://brokolidev.com/soccer/playbook' : 'https://brokolidev.com/soccer')
+@section('meta_robots', request()->is('soccer/playbook') ? 'noindex, follow' : 'index, follow, max-image-preview:large')
 @section('og_title', 'Soccer Tactics - Animated Playbook')
 @section('og_description', 'Watch the movement. Understand the timing. Explore an expanding collection of soccer tactics.')
 @section('og_image', 'https://brokolidev.com/soccer/social-preview-v1.png')
@@ -18,7 +19,7 @@
     $catalog = json_decode(file_get_contents(public_path('soccer/tactics.json')), true, 512, JSON_THROW_ON_ERROR);
 @endphp
 <link rel="stylesheet" href="{{ asset('soccer/library.css') }}">
-<div id="soccer-library" class="fb-shell">
+<div id="soccer-library" class="fb-shell" data-share-path="/soccer/playbook">
     <header class="fb-heading">
         <div><p class="fb-eyebrow">THE PLAYBOOK</p><h1>Soccer tactics</h1><p class="fb-subtitle">Watch the movement. Understand the timing.</p></div>
         <span class="fb-badge">{{ count($catalog['tactics']) }} {{ count($catalog['tactics']) === 1 ? 'pattern' : 'patterns' }}</span>

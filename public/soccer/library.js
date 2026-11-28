@@ -145,7 +145,7 @@ category.addEventListener('change', filterLibrary);
 window.addEventListener('hashchange', () => selectTactic(selectedHash()));
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 get('[data-share]').addEventListener('click', async () => {
-    const url = new URL(location.href);
+    const url = new URL(root.dataset.sharePath, location.origin);
     url.hash = tactic.id;
     try {
         await navigator.clipboard.writeText(url.href);

@@ -39,6 +39,14 @@ $pages = [
             __DIR__ . '/../dist/soccer.html',
         ],
     ],
+    [
+        'url' => '/soccer/playbook',
+        'view' => 'soccer.index',
+        'outputs' => [
+            __DIR__ . '/../dist/soccer/playbook/index.html',
+            __DIR__ . '/../dist/soccer/playbook.html',
+        ],
+    ],
 ];
 
 config(['app.url' => 'https://brokolidev.com']);

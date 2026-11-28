@@ -36,6 +36,7 @@ Route::get('/utils', function () {
 })->name('utils.index');
 
 Route::view('/soccer', 'soccer.index')->name('soccer.index');
+Route::view('/soccer/playbook', 'soccer.index')->name('soccer.share');
 
 /**
  * Articles
