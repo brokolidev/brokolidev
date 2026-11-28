@@ -3,33 +3,33 @@
   "tactics": [
     {
       "id": "goalkeeper-return-wide-combination",
-      "title": "Goalkeeper return & wide combination",
-      "summary": "Draw the press, use the wide outlet, then recycle when the midfielder’s run is marked.",
+      "title": "2-2-1 against a man-marking press",
+      "summary": "Start with all five outfield players marked. Use the goalkeeper to draw a defender and free the next player.",
       "format": "6v6",
       "formation": "2-2-1",
       "category": "Build-up",
-      "duration": 13,
+      "duration": 13.5,
       "tags": [
-        "One-touch",
-        "Wide support",
-        "Recycle under pressure"
+        "Man-marking",
+        "Goalkeeper overload",
+        "Third-player run"
       ],
-      "overview": "D1 returns to the goalkeeper under pressure. M1 drops, sets M2 first time, and runs diagonally forward. Defender 4 tracks M1 while defender 5 closes ST. Rather than force a covered pass, ST returns to the supporting M2. M2 carries inside; only when defender 4 steps toward the ball does M1 change direction behind the marker for the final pass.",
+      "overview": "Every outfield player starts with a marker, including D2. D1 returns the ball rather than turning into pressure. The goalkeeper carries forward until defender 1 leaves D1 to press. D1 receives outside that press and advances, drawing defender 2 away from M1. M1 then sets the supporting M2 first time and runs onto the return. D2 and the wide ST keep their markers occupied throughout.",
       "cues": [
         {
-          "role": "M1 · Run, then change direction",
-          "text": "Set M2 first time and run immediately toward the far side. If 4 tracks you, keep the defender occupied. Make the second run only when 4 turns toward the ball."
+          "role": "GK + D1 · Create the spare player",
+          "text": "Use the return pass and invite pressure. The goalkeeper releases D1 only after 1 leaves the mark. D1 carries until a second defender commits."
         },
         {
-          "role": "M2 · Stay available",
-          "text": "Support close to M1, then follow the pass to ST from a diagonal position behind. Receive the return, change the angle, and pass forward only after the marker commits."
+          "role": "M1 + M2 · Set and run",
+          "text": "M1 receives when 2 steps toward D1. M2 offers a short angle, protects the ball from a close marker, and returns it first time into M1’s immediate forward run."
         },
         {
-          "role": "ST · Read the cover",
-          "text": "Receive wide and check M1. With 4 covering the run and 5 pressing you, return to M2 instead of threading a blocked pass."
+          "role": "D2 + ST · Keep the pitch wide",
+          "text": "Both stay connected to the move while their markers follow. ST pulls wide to take 4 away from the central run; D2 remains a return option, not an unmarked shortcut."
         }
       ],
-      "note": "This animation shows defender 4 stepping toward the ball after the return. If 4 stays with M1, keep possession through M2 and the defenders; do not force the final pass.",
+      "note": "This is one defensive response, not a guaranteed route to goal. If nobody leaves a marker to press the goalkeeper, keep carrying safely or reset. If 2 stays with M1, D1 keeps the ball. If 4 leaves ST to cover the runner, scan for the now-free ST instead of forcing the return pass.",
       "tracks": [
         {
           "name": "GK",
@@ -41,13 +41,23 @@
               32
             ],
             [
-              11,
+              3.4,
               8,
               32
             ],
             [
-              13,
-              8,
+              5,
+              18,
+              32
+            ],
+            [
+              6.2,
+              16,
+              32
+            ],
+            [
+              13.5,
+              14,
               32
             ]
           ]
@@ -62,24 +72,39 @@
               15
             ],
             [
-              4,
+              3.4,
               24,
               15
             ],
             [
-              8,
-              30,
-              16
+              5,
+              33,
+              10
             ],
             [
-              11,
-              30,
-              16
+              6.2,
+              37,
+              10
             ],
             [
-              13,
-              30,
-              16
+              7.6,
+              46,
+              13
+            ],
+            [
+              8.3,
+              46,
+              13
+            ],
+            [
+              10.2,
+              53,
+              13
+            ],
+            [
+              13.5,
+              62,
+              15
             ]
           ]
         },
@@ -93,19 +118,24 @@
               49
             ],
             [
-              6,
-              26,
-              48
+              5,
+              24,
+              49
             ],
             [
-              11,
-              30,
-              48
+              7.6,
+              27,
+              50
             ],
             [
-              13,
-              30,
-              48
+              10.2,
+              31,
+              50
+            ],
+            [
+              13.5,
+              37,
+              49
             ]
           ]
         },
@@ -119,59 +149,49 @@
               23
             ],
             [
-              2.8,
+              3.4,
               47,
               23
             ],
             [
-              4.6,
-              32,
+              4.4,
+              42,
+              26
+            ],
+            [
+              6.2,
+              43,
+              27
+            ],
+            [
+              8.3,
+              48,
               29
             ],
             [
-              5,
-              32,
-              29
+              9.2,
+              55,
+              22
             ],
             [
-              5.7,
-              40,
-              33
-            ],
-            [
-              6.8,
-              52,
-              30
-            ],
-            [
-              7.8,
-              62,
-              21
-            ],
-            [
-              8.6,
-              66,
+              10.2,
+              65,
               20
             ],
             [
-              9.3,
-              70,
-              10
+              11.5,
+              76,
+              25
             ],
             [
-              10.8,
-              81,
-              12
+              12.2,
+              82,
+              26
             ],
             [
-              11.3,
-              85,
-              16
-            ],
-            [
-              13,
-              89,
-              20
+              13.5,
+              86,
+              27
             ]
           ]
         },
@@ -185,59 +205,34 @@
               44
             ],
             [
-              3.8,
-              47,
+              4.4,
+              45,
               44
             ],
             [
-              4.4,
-              42,
-              41
+              6.2,
+              43,
+              43
             ],
             [
-              5,
-              39,
-              39
-            ],
-            [
-              5.4,
-              38,
-              39
-            ],
-            [
-              5.55,
-              38,
-              39
-            ],
-            [
-              6.8,
-              46,
-              48
-            ],
-            [
-              7.8,
-              48,
-              49
+              8.3,
+              45,
+              40
             ],
             [
               8.8,
-              55,
-              39
+              45,
+              40
             ],
             [
-              9.1,
-              55,
-              39
+              10.2,
+              52,
+              38
             ],
             [
-              10.8,
-              64,
-              35
-            ],
-            [
-              13,
-              72,
-              35
+              13.5,
+              65,
+              37
             ]
           ]
         },
@@ -251,44 +246,34 @@
               31
             ],
             [
-              3.8,
+              4.4,
               70,
               31
             ],
             [
-              4.6,
-              65,
-              43
+              6.2,
+              70,
+              44
             ],
             [
-              5.4,
-              60,
-              54
+              7.6,
+              70,
+              52
             ],
             [
-              6.8,
-              60,
-              56
+              10.2,
+              75,
+              52
             ],
             [
-              7.1,
-              60,
-              56
+              11.5,
+              79,
+              52
             ],
             [
-              8.8,
-              64,
-              53
-            ],
-            [
-              10.8,
-              74,
-              47
-            ],
-            [
-              13,
-              83,
-              41
+              13.5,
+              85,
+              48
             ]
           ]
         },
@@ -302,34 +287,24 @@
               32
             ],
             [
-              7.1,
-              92,
-              35
-            ],
-            [
-              9.1,
+              10.2,
               94,
               30
             ],
             [
-              10.8,
-              93,
-              20
-            ],
-            [
-              11.3,
+              12.2,
               92,
-              16
-            ],
-            [
-              12.1,
-              94,
-              18
+              23
             ],
             [
               13,
               94,
-              18
+              23
+            ],
+            [
+              13.5,
+              94,
+              23
             ]
           ]
         },
@@ -339,43 +314,53 @@
           "keys": [
             [
               0,
-              37,
-              20
-            ],
-            [
-              2,
-              32,
-              16
-            ],
-            [
-              2.8,
               30,
               15
             ],
             [
+              2.4,
+              30,
+              17
+            ],
+            [
+              3.4,
+              30,
+              18
+            ],
+            [
               3.8,
-              27,
-              20
+              31,
+              23
             ],
             [
               5,
-              29,
-              24
+              26,
+              35
             ],
             [
-              7.5,
-              37,
-              26
+              5.6,
+              23,
+              33
             ],
             [
-              11,
-              43,
-              28
+              6.8,
+              33,
+              18
             ],
             [
-              13,
-              43,
-              28
+              8.3,
+              41,
+              20
+            ],
+            [
+              10.2,
+              48,
+              20
+            ],
+            [
+              13.5,
+              57,
+              20
             ]
           ]
         },
@@ -385,48 +370,63 @@
           "keys": [
             [
               0,
-              51,
-              22
-            ],
-            [
-              2.8,
-              50,
+              53,
               23
             ],
             [
-              4.6,
-              39,
-              24
+              3.4,
+              53,
+              23
             ],
             [
-              5,
-              38,
-              24
-            ],
-            [
-              5.85,
-              39,
+              4.4,
+              48,
               26
             ],
             [
-              7.8,
-              47,
+              6.2,
+              49,
               27
             ],
             [
-              9.1,
+              6.8,
+              52,
+              19
+            ],
+            [
+              7.6,
+              52,
+              13
+            ],
+            [
+              8.3,
               51,
-              30
+              17
             ],
             [
-              10.8,
-              60,
-              30
+              9.2,
+              55,
+              16
             ],
             [
-              13,
-              68,
-              30
+              10.2,
+              62,
+              14
+            ],
+            [
+              11.5,
+              70,
+              19
+            ],
+            [
+              12.2,
+              76,
+              20
+            ],
+            [
+              13.5,
+              81,
+              23
             ]
           ]
         },
@@ -436,53 +436,28 @@
           "keys": [
             [
               0,
-              52,
-              44
+              30,
+              49
             ],
             [
-              3.8,
-              51,
-              44
+              5,
+              30,
+              49
             ],
             [
-              4.4,
-              50,
-              43
+              7.6,
+              33,
+              50
             ],
             [
-              5.7,
-              46,
-              32
+              10.2,
+              37,
+              50
             ],
             [
-              5.85,
-              44,
-              35
-            ],
-            [
-              6.8,
+              13.5,
               43,
-              42
-            ],
-            [
-              7.8,
-              43,
-              45
-            ],
-            [
-              8.8,
-              48,
-              43
-            ],
-            [
-              10.8,
-              59,
-              41
-            ],
-            [
-              13,
-              66,
-              40
+              49
             ]
           ]
         },
@@ -492,58 +467,38 @@
           "keys": [
             [
               0,
-              73,
-              27
+              76,
+              31
             ],
             [
-              4.2,
-              71,
-              27
+              4.4,
+              76,
+              31
             ],
             [
-              5,
-              64,
-              23
+              6.2,
+              76,
+              44
             ],
             [
-              5.7,
-              62,
-              27
+              7.6,
+              76,
+              52
             ],
             [
-              6.8,
-              55,
-              35
-            ],
-            [
-              7.8,
-              65,
-              26
-            ],
-            [
-              8.6,
-              69,
-              25
-            ],
-            [
-              9,
-              70,
-              32
-            ],
-            [
-              10.8,
-              78,
-              25
-            ],
-            [
-              11.3,
+              10.2,
               81,
-              24
+              52
             ],
             [
-              13,
+              11.5,
               85,
-              25
+              52
+            ],
+            [
+              13.5,
+              90,
+              48
             ]
           ]
         },
@@ -553,48 +508,38 @@
           "keys": [
             [
               0,
-              72,
+              52,
+              48
+            ],
+            [
+              4.4,
+              50,
+              48
+            ],
+            [
+              6.2,
+              48,
               47
             ],
             [
-              5,
-              70,
-              44
-            ],
-            [
-              5.85,
-              70,
-              49
-            ],
-            [
-              6.8,
-              67,
-              53
-            ],
-            [
-              7.1,
-              66,
-              55
-            ],
-            [
-              7.8,
-              62,
-              52
+              8.3,
+              49,
+              45
             ],
             [
               8.8,
-              65,
-              49
+              49,
+              45
             ],
             [
-              10.8,
-              72,
-              44
+              10.2,
+              57,
+              43
             ],
             [
-              13,
-              80,
-              40
+              13.5,
+              70,
+              42
             ]
           ]
         }
@@ -610,11 +555,13 @@
           "b": [
             24,
             15
-          ]
+          ],
+          "from": 0,
+          "to": 1
         },
         {
-          "s": 2.8,
-          "e": 3.8,
+          "s": 2.4,
+          "e": 3.4,
           "a": [
             24,
             15
@@ -622,170 +569,214 @@
           "b": [
             8,
             32
-          ]
-        },
-        {
-          "s": 4,
-          "e": 5,
-          "a": [
-            8,
-            32
           ],
-          "b": [
-            32,
-            29
-          ]
+          "from": 1,
+          "to": 0
         },
         {
           "s": 5,
-          "e": 5.4,
+          "e": 6.2,
           "a": [
-            32,
-            29
+            18,
+            32
           ],
           "b": [
-            38,
-            39
-          ]
-        },
-        {
-          "s": 5.55,
-          "e": 6.8,
-          "a": [
-            38,
-            39
+            37,
+            10
           ],
-          "b": [
-            60,
-            56
-          ]
+          "from": 0,
+          "to": 1
         },
         {
-          "s": 7.1,
-          "e": 7.8,
+          "s": 7.6,
+          "e": 8.3,
           "a": [
-            60,
-            56
+            46,
+            13
           ],
           "b": [
             48,
-            49
-          ]
+            29
+          ],
+          "from": 1,
+          "to": 3
         },
         {
-          "s": 9.1,
-          "e": 10.8,
+          "s": 8.3,
+          "e": 8.8,
           "a": [
-            55,
-            39
+            48,
+            29
           ],
           "b": [
-            81,
-            12
-          ]
+            45,
+            40
+          ],
+          "from": 3,
+          "to": 4
         },
         {
-          "s": 11.3,
-          "e": 12.1,
+          "s": 8.8,
+          "e": 10.2,
           "a": [
-            85,
-            16
+            45,
+            40
+          ],
+          "b": [
+            65,
+            20
+          ],
+          "from": 4,
+          "to": 3
+        },
+        {
+          "s": 12.2,
+          "e": 13,
+          "a": [
+            82,
+            26
           ],
           "b": [
             101,
             38
-          ]
+          ],
+          "from": 3,
+          "to": "goal"
         }
       ],
       "stages": [
         {
           "time": 0,
-          "title": "Set the shape",
-          "description": "Start in a 2-2-1 shape. The goalkeeper plays to D1."
+          "title": "Five players, five markers",
+          "description": "1 marks D1, 3 marks D2, 2 marks M1, 5 marks M2, and 4 marks ST. Only our goalkeeper is initially spare."
         },
         {
           "time": 2,
-          "title": "Invite the press",
-          "description": "D1 protects the ball as pressure arrives from behind."
+          "title": "D1 returns under pressure",
+          "description": "With 1 behind him and all other outfield options marked, D1 returns to the goalkeeper."
         },
         {
-          "time": 2.8,
-          "title": "Return to the goalkeeper",
-          "description": "D1 returns the ball. M1 drops into a clear passing lane at the same time."
+          "time": 3.4,
+          "title": "Use the spare goalkeeper",
+          "description": "The goalkeeper carries forward. D1 moves outside; M1 and M2 offer angles while their markers track them."
         },
         {
-          "time": 4,
-          "title": "Offer close support",
-          "description": "M2 moves closer to M1. ST pulls wide, away from the central defenders."
+          "time": 3.8,
+          "title": "1 leaves D1 to press the goalkeeper",
+          "description": "The first free player is created by a defender committing to the ball, not by starting unmarked."
         },
         {
           "time": 5,
-          "title": "Set and go",
-          "description": "M1 sets the ball to M2 with one touch and immediately runs forward."
+          "title": "Play outside the press",
+          "description": "The goalkeeper passes diagonally to D1, away from 1’s approach. D2 is still marked by 3."
         },
         {
-          "time": 5.55,
-          "title": "Find the wide striker",
-          "description": "M2 releases a diagonal pass to ST’s feet before pressure closes the lane."
+          "time": 6.2,
+          "title": "D1 advances; 2 has a decision",
+          "description": "D1 carries forward. In this example, 2 leaves M1 to close D1. If 2 holds the mark, D1 keeps advancing safely."
         },
         {
-          "time": 6.8,
-          "title": "4 tracks M1; 5 presses ST",
-          "description": "The direct pass to M1 is covered. ST stays wide and sees M2 supporting behind."
+          "time": 7.6,
+          "title": "Find the newly free M1",
+          "description": "With 2 committed to D1, the pass back inside to M1 is now available."
         },
         {
-          "time": 7.1,
-          "title": "Return instead of forcing it",
-          "description": "ST returns to M2. M1 keeps moving toward the far side and draws 4 with him."
+          "time": 8.3,
+          "title": "M1 sets M2 and immediately runs",
+          "description": "M2 supports close enough for a short first-time pass. M1 runs forward as soon as the ball leaves his foot."
         },
         {
-          "time": 7.8,
-          "title": "Change the passing angle",
-          "description": "M2 takes the return inside. M1 waits for the marker’s response instead of asking for a covered pass."
+          "time": 8.8,
+          "title": "M2 plays first time beyond the press",
+          "description": "M2’s marker is still close. A first-time return reaches M1 before 2 can recover. ST keeps 4 wide."
         },
         {
-          "time": 8.6,
-          "title": "Read the marker’s turn",
-          "description": "Here, 4 steps toward the ball. M1 changes direction behind the marker. If 4 stays with M1, recycle again."
+          "time": 10.2,
+          "title": "Attack the space that was created",
+          "description": "M1 receives beyond the midfield press. D2 and ST still have markers; neither is treated as automatically free."
         },
         {
-          "time": 9.1,
-          "title": "Release the second run",
-          "description": "With the marker committed and a clear lane, M2 passes into M1’s new run."
-        },
-        {
-          "time": 10.8,
+          "time": 12.2,
           "title": "Finish across the goalkeeper",
-          "description": "M1 receives in space, takes a forward touch, and shoots across the committed goalkeeper."
+          "description": "M1 finishes the move after two defenders were drawn toward the ball in sequence."
         },
         {
-          "time": 12.1,
-          "title": "Goal after recycling",
-          "description": "The chance comes from the return pass and a changed angle, not from forcing ST’s first option."
+          "time": 13,
+          "title": "Goal from the spare-player chain",
+          "description": "GK frees D1; D1 frees M1. If a defender refuses to commit, keep the ball rather than forcing this sequence."
         }
       ],
       "phases": [
         {
           "time": 0,
-          "label": "Reset"
+          "label": "All marked"
         },
         {
-          "time": 5,
-          "label": "Combine"
+          "time": 3.4,
+          "label": "Use GK"
         },
         {
-          "time": 6.8,
-          "label": "Read & return"
+          "time": 6.2,
+          "label": "Draw cover"
         },
         {
-          "time": 8.6,
-          "label": "New angle"
+          "time": 8.3,
+          "label": "Set & run"
         }
       ],
       "trails": [
         {
-          "start": 2.8,
+          "start": 3.4,
           "end": 5,
+          "player": 0,
+          "points": [
+            [
+              8,
+              32
+            ],
+            [
+              18,
+              32
+            ]
+          ]
+        },
+        {
+          "start": 3.4,
+          "end": 6.2,
+          "player": 1,
+          "points": [
+            [
+              24,
+              15
+            ],
+            [
+              33,
+              10
+            ],
+            [
+              37,
+              10
+            ]
+          ]
+        },
+        {
+          "start": 6.2,
+          "end": 7.6,
+          "player": 1,
+          "points": [
+            [
+              37,
+              10
+            ],
+            [
+              46,
+              13
+            ]
+          ]
+        },
+        {
+          "start": 3.4,
+          "end": 6.2,
           "player": 3,
           "points": [
             [
@@ -793,37 +784,33 @@
               23
             ],
             [
-              32,
-              29
+              42,
+              26
+            ],
+            [
+              43,
+              27
             ]
           ]
         },
         {
-          "start": 3.8,
-          "end": 5.55,
+          "start": 6.2,
+          "end": 8.8,
           "player": 4,
           "points": [
             [
-              47,
-              44
+              43,
+              43
             ],
             [
-              42,
-              41
-            ],
-            [
-              39,
-              39
-            ],
-            [
-              38,
-              39
+              45,
+              40
             ]
           ]
         },
         {
-          "start": 3.8,
-          "end": 6.8,
+          "start": 4.4,
+          "end": 7.6,
           "player": 5,
           "points": [
             [
@@ -831,96 +818,31 @@
               31
             ],
             [
-              65,
-              43
-            ],
-            [
-              60,
-              54
-            ],
-            [
-              60,
-              56
-            ]
-          ]
-        },
-        {
-          "start": 5,
-          "end": 8.6,
-          "player": 3,
-          "points": [
-            [
-              32,
-              29
-            ],
-            [
-              40,
-              33
-            ],
-            [
-              52,
-              30
-            ],
-            [
-              62,
-              21
-            ],
-            [
-              66,
-              20
-            ]
-          ]
-        },
-        {
-          "start": 8.6,
-          "end": 10.8,
-          "player": 3,
-          "points": [
-            [
-              66,
-              20
+              70,
+              44
             ],
             [
               70,
-              10
-            ],
-            [
-              81,
-              12
+              52
             ]
           ]
         },
         {
-          "start": 5.55,
-          "end": 7.8,
-          "player": 4,
-          "points": [
-            [
-              38,
-              39
-            ],
-            [
-              46,
-              48
-            ],
-            [
-              48,
-              49
-            ]
-          ]
-        },
-        {
-          "start": 7.8,
-          "end": 9.1,
-          "player": 4,
+          "start": 8.3,
+          "end": 10.2,
+          "player": 3,
           "points": [
             [
               48,
-              49
+              29
             ],
             [
               55,
-              39
+              22
+            ],
+            [
+              65,
+              20
             ]
           ]
         }
@@ -933,47 +855,81 @@
         },
         {
           "start": 2,
-          "end": 2.8,
+          "end": 2.4,
           "player": 1
         },
         {
-          "start": 3.8,
-          "end": 4,
+          "start": 3.4,
+          "end": 5,
           "player": 0
         },
         {
-          "start": 5.4,
-          "end": 5.55,
-          "player": 4
+          "start": 6.2,
+          "end": 7.6,
+          "player": 1
         },
         {
-          "start": 6.8,
-          "end": 7.1,
-          "player": 5
-        },
-        {
-          "start": 7.8,
-          "end": 9.1,
-          "player": 4
-        },
-        {
-          "start": 10.8,
-          "end": 11.3,
+          "start": 10.2,
+          "end": 12.2,
           "player": 3
         }
       ],
-      "scan": {
-        "start": 4.6,
-        "end": 5.55,
-        "from": 4,
-        "to": 5
-      },
-      "marking": {
-        "start": 5.7,
-        "end": 9,
-        "defender": 10,
-        "attacker": 3
-      }
+      "markings": [
+        {
+          "start": 0,
+          "end": 3.8,
+          "defender": 7,
+          "attacker": 1
+        },
+        {
+          "start": 3.8,
+          "end": 5.6,
+          "defender": 7,
+          "attacker": 0
+        },
+        {
+          "start": 6.2,
+          "end": 13.5,
+          "defender": 7,
+          "attacker": 1
+        },
+        {
+          "start": 0,
+          "end": 6.2,
+          "defender": 8,
+          "attacker": 3
+        },
+        {
+          "start": 6.2,
+          "end": 8.3,
+          "defender": 8,
+          "attacker": 1
+        },
+        {
+          "start": 8.3,
+          "end": 13.5,
+          "defender": 8,
+          "attacker": 3
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 9,
+          "attacker": 2
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 10,
+          "attacker": 5
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 11,
+          "attacker": 4
+        }
+      ]
     }
   ]
 }

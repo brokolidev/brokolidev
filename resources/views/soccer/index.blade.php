@@ -50,7 +50,7 @@
             <div class="fb-player">
                 <div class="fb-toolbar">
                     <div class="fb-controls"><button class="fb-button fb-primary" type="button" data-play>Play</button><button class="fb-button" type="button" data-restart>Restart</button><label class="fb-inline-label">Speed <select class="fb-select" data-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div>
-                    <label class="fb-toggle"><input type="checkbox" data-lanes checked> Movement paths</label>
+                    <label class="fb-toggle"><input type="checkbox" data-lanes checked> Movement & marking</label>
                 </div>
                 <div class="fb-pitch-wrap"><div class="fb-pitch-heading"><span data-shape>2-2-1 SHAPE</span><span>ATTACKING RIGHT</span></div><canvas data-pitch role="img" aria-label="Animated soccer tactic, with blue teammates, red opponents, and a soccer ball following the passing sequence.">Use the sequence and coaching cues below for a text description of this tactic.</canvas></div>
                 <div class="fb-playback"><label class="fb-sr-only" for="tactic-time">Animation position</label><input id="tactic-time" type="range" min="0" max="{{ $catalog['tactics'][0]['duration'] }}" step="0.01" value="0"><output data-clock for="tactic-time">0.0 / {{ number_format($catalog['tactics'][0]['duration'], 1) }} s</output></div>

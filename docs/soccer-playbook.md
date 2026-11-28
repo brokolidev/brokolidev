@@ -12,6 +12,7 @@ Add an entry to `public/soccer/tactics.json`. Use the first entry as the data ex
 - `trails`: movement paths with display `start`/`end` times and `points`.
 - `stages`: timestamps, short titles, and explanations for the live caption and full sequence.
 - `phases`: a compact set of timestamped phase buttons.
+- `markings`: timed marker assignments with `start`, `end`, `defender`, and `attacker` track indices. Show changes of responsibility when a defender leaves their player to press.
 - `scan`: an optional timed sight line between two player indices.
 
 The library, category options, count, preview, and selected-tactic detail are generated from this catalog. Copy link uses `/soccer/playbook#<id>`. This dedicated sharing page has its own canonical and Open Graph URL so messaging services do not reuse the older `/soccer` preview. It serves the full player without redirecting and is marked noindex to keep search focused on `/soccer`. No navigation or player code changes are needed when adding an entry.

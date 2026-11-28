@@ -35,8 +35,8 @@ ctx.globalAlpha=.35;
 for(const x of [-2,100]){for(let y=25;y<=39;y+=2)path([[x,y],[x+2,y]],'#d0e9d8',.6)}ctx.globalAlpha=1;
 if(lanes&&!thumbnail){
  for(const trail of tactic.trails||[])if(time>=trail.start&&time<trail.end)path(trail.points,'#8fd7ff',1.5,[5,5]);
- const marking=tactic.marking;
- if(marking&&time>=marking.start&&time<marking.end)path([position(tactic.tracks[marking.defender].keys,time),position(tactic.tracks[marking.attacker].keys,time)],'#ffb282',2,[3,4]);
+ for(const marking of tactic.markings??(tactic.marking?[tactic.marking]:[]))
+ if(time>=marking.start&&time<marking.end)path([position(tactic.tracks[marking.defender].keys,time),position(tactic.tracks[marking.attacker].keys,time)],'#ffb282',2,[3,4]);
  const scan=tactic.scan;
  if(scan&&time>=scan.start&&time<scan.end){ctx.globalAlpha=.5;path([position(tactic.tracks[scan.from].keys,time),position(tactic.tracks[scan.to].keys,time)],'#fff4b0',1,[2,5]);ctx.globalAlpha=1}
 }
