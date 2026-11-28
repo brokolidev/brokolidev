@@ -93,13 +93,22 @@ test('moving passes avoid opponent markers at mobile and desktop sizes', () => {
     }
 });
 
-test('all tactics enforce 2-2-1 full man-marking, exact pass endpoints, and status tags', () => {
-    assert.equal(catalog.tactics.length, 3);
+test('all tactics enforce 2-2-1 full man-marking, exact pass endpoints, realistic active defenders, and status tags', () => {
+    assert.equal(catalog.tactics.length, 6);
     assert.equal(catalog.tactics[0].id, 'goalkeeper-return-wide-combination');
     assert.equal(catalog.tactics[0].status, 'completed');
     for (const tactic of catalog.tactics.slice(1)) {
         assert.equal(tactic.formation, '2-2-1');
         assert.equal(tactic.status, 'in-development');
+        // Verify every opponent outfield defender & GK moves dynamically rather than standing frozen
+        for (const opp of tactic.tracks.filter(p => p.team === 1)) {
+            assert.ok(opp.keys.length >= 15, `${tactic.id}: opponent ${opp.name} has fluid continuous motion keyframes`);
+            let totalDist = 0;
+            for (let i = 1; i < opp.keys.length; i++) {
+                totalDist += Math.hypot(opp.keys[i][1] - opp.keys[i - 1][1], opp.keys[i][2] - opp.keys[i - 1][2]);
+            }
+            assert.ok(totalDist > 8, `${tactic.id}: opponent ${opp.name} actively shifts and tracks play`);
+        }
     }
     for (const tactic of catalog.tactics) {
         assert.equal(tactic.tracks.filter(p => p.team === 0).length, 6);
