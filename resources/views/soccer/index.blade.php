@@ -5,6 +5,8 @@
 @section('canonical_url', 'https://brokolidev.com/soccer')
 @section('og_title', 'Soccer Tactics - Animated Playbook')
 @section('og_description', 'Watch the movement. Understand the timing. Explore an expanding collection of soccer tactics.')
+@section('og_image', 'https://brokolidev.com/soccer/social-preview-v1.png')
+@section('og_image_alt', 'Soccer tactics playbook with a 2-2-1 formation on a green pitch')
 @section('content_container_class', 'max-w-full')
 
 @section('json_ld')
