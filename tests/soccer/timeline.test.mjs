@@ -93,6 +93,35 @@ test('moving passes avoid opponent markers at mobile and desktop sizes', () => {
     }
 });
 
+test('all tactics enforce 2-2-1 full man-marking, exact pass endpoints, and status tags', () => {
+    assert.equal(catalog.tactics.length, 3);
+    assert.equal(catalog.tactics[0].id, 'goalkeeper-return-wide-combination');
+    assert.equal(catalog.tactics[0].status, 'completed');
+    for (const tactic of catalog.tactics.slice(1)) {
+        assert.equal(tactic.formation, '2-2-1');
+        assert.equal(tactic.status, 'in-development');
+    }
+    for (const tactic of catalog.tactics) {
+        assert.equal(tactic.tracks.filter(p => p.team === 0).length, 6);
+        assert.equal(tactic.tracks.filter(p => p.team === 1).length, 6);
+        assert.deepEqual(tactic.markings.map(m => m.attacker).sort(), [1, 2, 3, 4, 5]);
+        assert.equal(new Set(tactic.markings.map(m => m.defender)).size, 5);
+        for (const m of tactic.markings) {
+            assert.equal(m.start, 0);
+            assert.equal(m.end, tactic.duration);
+            const a = position(tactic.tracks[m.attacker].keys, 0);
+            const d = position(tactic.tracks[m.defender].keys, 0);
+            assert.ok(Math.hypot(a[0] - d[0], a[1] - d[1]) < 8, `${tactic.id}: initial marking distance`);
+        }
+        for (const p of tactic.passes) {
+            assert.deepEqual(p.a, position(tactic.tracks[p.from].keys, p.s), `${tactic.id}: pass start matches passer`);
+            if (p.to !== 'goal') {
+                assert.deepEqual(p.b, position(tactic.tracks[p.to].keys, p.e), `${tactic.id}: pass end matches receiver`);
+            }
+        }
+    }
+});
+
 test('Canvas renders timeline stages and previews without an SVG dependency', () => {
     const context = new Proxy({}, { get: (target, key) => target[key] ?? (() => {}), set: (target, key, value) => (target[key] = value, true) });
     for (const width of [300, 900]) for (const tactic of catalog.tactics) {

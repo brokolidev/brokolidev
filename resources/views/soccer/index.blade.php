@@ -33,10 +33,19 @@
             <select id="tactic-category" class="fb-select"><option value="">All categories</option></select>
             <div class="fb-list" data-list>
                 @foreach($catalog['tactics'] as $tactic)
+                    @php
+                        $status = $tactic['status'] ?? 'completed';
+                        $statusLabel = $status === 'completed' ? 'Completed' : 'In development';
+                    @endphp
                     <a class="fb-tactic" href="#{{ $tactic['id'] }}" data-id="{{ $tactic['id'] }}">
                         <div class="fb-thumbnail"><canvas data-preview="{{ $tactic['id'] }}" aria-hidden="true"></canvas><span>{{ $tactic['formation'] }}</span></div>
-                        <span class="fb-card-title">{{ $tactic['title'] }}</span>
-                        <span class="fb-card-meta">{{ $tactic['format'] }} · {{ $tactic['category'] }}</span>
+                        <div class="fb-card-body">
+                            <span class="fb-card-title">{{ $tactic['title'] }}</span>
+                            <div class="fb-card-footer">
+                                <span class="fb-card-meta">{{ $tactic['format'] }} · {{ $tactic['category'] }}</span>
+                                <span class="fb-status" data-status="{{ $status }}"><i class="fb-status-dot" aria-hidden="true"></i>{{ $statusLabel }}</span>
+                            </div>
+                        </div>
                     </a>
                 @endforeach
             </div>

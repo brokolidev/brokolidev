@@ -3,8 +3,8 @@
   "tactics": [
     {
       "id": "goalkeeper-return-wide-combination",
-      "title": "2-2-1 \u00b7 Split runs, M1 finish",
-      "summary": "M1 sets M2 and runs into ST\u2019s original position. M2 finds ST, then crosses left to draw attention while M1 finishes on the right.",
+      "title": "2-2-1 · Split runs, M1 finish",
+      "summary": "M1 sets M2 and runs into ST’s original position. M2 finds ST, then crosses left to draw attention while M1 finishes on the right.",
       "format": "6v6",
       "formation": "2-2-1",
       "category": "Build-up",
@@ -14,22 +14,22 @@
         "Crossing runs",
         "M1 finish"
       ],
-      "overview": "After GK exchanges passes with D1, M1 and M2 drop with their markers. M1 sets M2 first time and immediately runs into ST\u2019s original central position as attention shifts toward the ball. ST comes into the space behind the dropping M1. M2 passes to ST and immediately makes a diagonal run to ST\u2019s left, drawing his marker across. M1 runs to ST\u2019s right; ST releases M1 to finish. Left and right are relative to the attacking direction: left is the top of this pitch, right is the bottom.",
+      "overview": "After GK exchanges passes with D1, M1 and M2 drop with their markers. M1 sets M2 first time and immediately runs into ST’s original central position as attention shifts toward the ball. ST comes into the space behind the dropping M1. M2 passes to ST and immediately makes a diagonal run to ST’s left, drawing his marker across. M1 runs to ST’s right; ST releases M1 to finish. Left and right are relative to the attacking direction: left is the top of this pitch, right is the bottom.",
       "cues": [
         {
-          "role": "M1 \u00b7 Set, escape, finish",
-          "text": "Set M2 first time and immediately accelerate into ST\u2019s original position. Arrive on ST\u2019s right before 2 recovers."
+          "role": "M1 · Set, escape, finish",
+          "text": "Set M2 first time and immediately accelerate into ST’s original position. Arrive on ST’s right before 2 recovers."
         },
         {
-          "role": "M2 \u00b7 Pass and cross left",
-          "text": "Support close, find ST, then run diagonally to ST\u2019s left as soon as the pass leaves. Draw 5 and the defensive attention across; M1 is the finishing runner."
+          "role": "M2 · Pass and cross left",
+          "text": "Support close, find ST, then run diagonally to ST’s left as soon as the pass leaves. Draw 5 and the defensive attention across; M1 is the finishing runner."
         },
         {
-          "role": "ST \u00b7 Receive and release M1",
-          "text": "Drop into the space behind M1. Scan both runners and play into M1\u2019s path on your right while M2 draws attention left."
+          "role": "ST · Receive and release M1",
+          "text": "Drop into the space behind M1. Scan both runners and play into M1’s path on your right while M2 draws attention left."
         }
       ],
-      "note": "All five outfield players start marked. Defender 2 briefly turns toward M2\u2019s first touch, then recovers after M1; defender 5 follows M2\u2019s crossing run. M1 exploits that moment of lost attention, not an absent defender. If 2 stays tight or 4 blocks the final lane, retain the ball rather than force the pass.",
+      "note": "All five outfield players start marked. Defender 2 briefly turns toward M2’s first touch, then recovers after M1; defender 5 follows M2’s crossing run. M1 exploits that moment of lost attention, not an absent defender. If 2 stays tight or 4 blocks the final lane, retain the ball rather than force the pass.",
       "tracks": [
         {
           "name": "GK",
@@ -553,7 +553,7 @@
         {
           "time": 0,
           "title": "Everyone starts marked",
-          "description": "D1\u20131, D2\u20133, M1\u20132, M2\u20135 and ST\u20134. Each defender has a player."
+          "description": "D1–1, D2–3, M1–2, M2–5 and ST–4. Each defender has a player."
         },
         {
           "time": 2,
@@ -573,7 +573,7 @@
         {
           "time": 5.2,
           "title": "M1 sets M2 and immediately escapes",
-          "description": "As the ball draws attention toward M2, M1 accelerates toward ST\u2019s original position. 2 turns to recover."
+          "description": "As the ball draws attention toward M2, M1 accelerates toward ST’s original position. 2 turns to recover."
         },
         {
           "time": 5.8,
@@ -583,7 +583,7 @@
         {
           "time": 6.1,
           "title": "M2 passes to ST and crosses left",
-          "description": "M2 immediately runs diagonally toward ST\u2019s left, taking 5 across. M1 continues on ST\u2019s right."
+          "description": "M2 immediately runs diagonally toward ST’s left, taking 5 across. M1 continues on ST’s right."
         },
         {
           "time": 7.3,
@@ -593,7 +593,7 @@
         {
           "time": 7.6,
           "title": "ST releases M1 on the right",
-          "description": "Play ahead of M1 into ST\u2019s original central area. M2\u2019s left-side run draws attention away."
+          "description": "Play ahead of M1 into ST’s original central area. M2’s left-side run draws attention away."
         },
         {
           "time": 9.6,
@@ -607,8 +607,8 @@
         },
         {
           "time": 12.5,
-          "title": "Goal \u00b7 split runs, M1 finish",
-          "description": "GK \u2192 M1 \u2192 M2 \u2192 ST \u2192 M1. M1 runs right; M2 crosses left after passing."
+          "title": "Goal · split runs, M1 finish",
+          "description": "GK → M1 → M2 → ST → M1. M1 runs right; M2 crosses left after passing."
         }
       ],
       "phases": [
@@ -760,6 +760,1399 @@
           "start": 9.6,
           "end": 11.5,
           "player": 3
+        }
+      ],
+      "markings": [
+        {
+          "start": 0,
+          "end": 14,
+          "defender": 7,
+          "attacker": 1
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "defender": 8,
+          "attacker": 3
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "defender": 9,
+          "attacker": 2
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "defender": 10,
+          "attacker": 5
+        },
+        {
+          "start": 0,
+          "end": 14,
+          "defender": 11,
+          "attacker": 4
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "defender-pocket-bounce-striker-channel",
+      "status": "in-development",
+      "title": "2-2-1 · Pocket bounce, ST channel finish",
+      "summary": "M2 drops to bounce D2’s pass first time into M1 and spins forward, while ST attacks the space M2 vacated to finish.",
+      "format": "6v6",
+      "formation": "2-2-1",
+      "category": "Third-man",
+      "duration": 13.5,
+      "tags": [
+        "One-touch bounce",
+        "Vacated space",
+        "ST finish"
+      ],
+      "overview": "GK plays wide to D2 as 3 closes the touchline angle. M2 checks down into the inside pocket with 5 following tightly, opening the right channel behind them. D2 finds M2, who bounces the ball first time across to M1 and immediately turns to run centrally. At the same trigger, ST curves into the space vacated by M2 and 5. M1 threads the through-pass into ST’s path for a cross-goal finish.",
+      "cues": [
+        {
+          "role": "M2 · Check in, bounce, spin",
+          "text": "Drop at an inside angle from D2 so 3 cannot block the lane. Set M1 first time and immediately spin forward to hold 4 centrally."
+        },
+        {
+          "role": "ST · Curve into vacated space",
+          "text": "Wait until 5 steps up with M2, then bend your run behind 5 into the right channel ready to receive in stride."
+        },
+        {
+          "role": "M1 · Angle support and release",
+          "text": "Step slightly inward to offer M2 a clean one-touch bounce angle, scan ST early, and weight the pass ahead into space."
+        }
+      ],
+      "note": "All five outfield players start marked. Because 5 follows M2’s check-in and M2’s immediate central spin freezes 4 for half a beat, the right channel opens naturally behind the press. If 4 slides early to cover the channel, M1 can slip the ball straight into M2’s central run instead.",
+      "scan": {
+        "start": 4.7,
+        "end": 5.3,
+        "from": 3,
+        "to": 5
+      },
+      "tracks": [
+        {
+          "name": "GK",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              8,
+              32
+            ],
+            [
+              0.8,
+              8,
+              32
+            ],
+            [
+              13.5,
+              10,
+              32
+            ]
+          ]
+        },
+        {
+          "name": "D1",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              24,
+              15
+            ],
+            [
+              4.7,
+              25,
+              15
+            ],
+            [
+              13.5,
+              34,
+              16
+            ]
+          ]
+        },
+        {
+          "name": "D2",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              24,
+              49
+            ],
+            [
+              2,
+              22,
+              51
+            ],
+            [
+              2.8,
+              24,
+              50
+            ],
+            [
+              6,
+              28,
+              49
+            ],
+            [
+              13.5,
+              36,
+              48
+            ]
+          ]
+        },
+        {
+          "name": "M1",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              47,
+              23
+            ],
+            [
+              2,
+              47,
+              23
+            ],
+            [
+              4.7,
+              42,
+              26
+            ],
+            [
+              5.3,
+              45,
+              27
+            ],
+            [
+              9.4,
+              58,
+              28
+            ],
+            [
+              13.5,
+              66,
+              28
+            ]
+          ]
+        },
+        {
+          "name": "M2",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              47,
+              44
+            ],
+            [
+              2,
+              47,
+              44
+            ],
+            [
+              4,
+              35,
+              41
+            ],
+            [
+              5.6,
+              50,
+              32
+            ],
+            [
+              7.6,
+              68,
+              22
+            ],
+            [
+              10.5,
+              84,
+              21
+            ],
+            [
+              13.5,
+              87,
+              22
+            ]
+          ]
+        },
+        {
+          "name": "ST",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              70,
+              31
+            ],
+            [
+              3.2,
+              70,
+              31
+            ],
+            [
+              4.7,
+              67,
+              37
+            ],
+            [
+              7.6,
+              78,
+              46
+            ],
+            [
+              9.4,
+              84,
+              43
+            ],
+            [
+              13.5,
+              88,
+              41
+            ]
+          ]
+        },
+        {
+          "name": "GK",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              94,
+              32
+            ],
+            [
+              7.6,
+              94,
+              35
+            ],
+            [
+              9.4,
+              93,
+              42
+            ],
+            [
+              13.5,
+              94,
+              41
+            ]
+          ]
+        },
+        {
+          "name": "1",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              30,
+              15
+            ],
+            [
+              4.7,
+              31,
+              15
+            ],
+            [
+              13.5,
+              40,
+              16
+            ]
+          ]
+        },
+        {
+          "name": "2",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              53,
+              23
+            ],
+            [
+              2,
+              53,
+              23
+            ],
+            [
+              4.7,
+              49,
+              21
+            ],
+            [
+              5.3,
+              48,
+              19
+            ],
+            [
+              7.6,
+              58,
+              19
+            ],
+            [
+              13.5,
+              70,
+              22
+            ]
+          ]
+        },
+        {
+          "name": "3",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              30,
+              49
+            ],
+            [
+              2,
+              28,
+              55
+            ],
+            [
+              2.8,
+              27,
+              56
+            ],
+            [
+              6,
+              33,
+              53
+            ],
+            [
+              13.5,
+              42,
+              50
+            ]
+          ]
+        },
+        {
+          "name": "4",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              76,
+              31
+            ],
+            [
+              3.2,
+              76,
+              31
+            ],
+            [
+              5.3,
+              73,
+              29
+            ],
+            [
+              7.6,
+              75,
+              36
+            ],
+            [
+              9.4,
+              81,
+              36
+            ],
+            [
+              13.5,
+              85,
+              35
+            ]
+          ]
+        },
+        {
+          "name": "5",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              52,
+              46
+            ],
+            [
+              2,
+              52,
+              46
+            ],
+            [
+              4,
+              41,
+              44
+            ],
+            [
+              5.3,
+              44,
+              46
+            ],
+            [
+              7.6,
+              60,
+              42
+            ],
+            [
+              10.5,
+              77,
+              29
+            ],
+            [
+              13.5,
+              82,
+              27
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        {
+          "s": 0.8,
+          "e": 2,
+          "from": 0,
+          "to": 2,
+          "a": [
+            8,
+            32
+          ],
+          "b": [
+            22,
+            51
+          ]
+        },
+        {
+          "s": 2.8,
+          "e": 4,
+          "from": 2,
+          "to": 4,
+          "a": [
+            24,
+            50
+          ],
+          "b": [
+            35,
+            41
+          ]
+        },
+        {
+          "s": 4,
+          "e": 4.7,
+          "from": 4,
+          "to": 3,
+          "a": [
+            35,
+            41
+          ],
+          "b": [
+            42,
+            26
+          ]
+        },
+        {
+          "s": 5.3,
+          "e": 7.6,
+          "from": 3,
+          "to": 5,
+          "a": [
+            45,
+            27
+          ],
+          "b": [
+            78,
+            46
+          ]
+        },
+        {
+          "s": 9.4,
+          "e": 10.5,
+          "from": 5,
+          "to": "goal",
+          "a": [
+            84,
+            43
+          ],
+          "b": [
+            101,
+            26
+          ]
+        }
+      ],
+      "possessions": [
+        {
+          "start": 0,
+          "end": 0.8,
+          "player": 0
+        },
+        {
+          "start": 2,
+          "end": 2.8,
+          "player": 2
+        },
+        {
+          "start": 4.7,
+          "end": 5.3,
+          "player": 3
+        },
+        {
+          "start": 7.6,
+          "end": 9.4,
+          "player": 5
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "title": "2-2-1 starts fully marked",
+          "description": "D1–1, D2–3, M1–2, M2–5 and ST–4. Every outfield option begins with a marker."
+        },
+        {
+          "time": 0.8,
+          "title": "GK plays out to D2",
+          "description": "D2 opens toward the right touchline to draw 3 wide and open the inside lane."
+        },
+        {
+          "time": 2,
+          "title": "M2 drops into the pocket",
+          "description": "As 3 closes the outside angle on D2, M2 checks down dragging 5 out of the right channel."
+        },
+        {
+          "time": 2.8,
+          "title": "D2 threads the inside pass to M2",
+          "description": "The ball bypasses 3 on the inside while M1 steps across to support the bounce."
+        },
+        {
+          "time": 4,
+          "title": "M2 sets M1 first time and spins forward",
+          "description": "One-touch layoff to M1; M2 immediately turns upfield while ST starts curving into the vacated space."
+        },
+        {
+          "time": 4.7,
+          "title": "M1 receives facing play and scans ST",
+          "description": "M2’s central run holds 4 for a split second as ST accelerates behind 5."
+        },
+        {
+          "time": 5.3,
+          "title": "M1 slips ST into the vacated channel",
+          "description": "Diagonal through-pass splits between pressing 2 and recovering 5 into open grass."
+        },
+        {
+          "time": 7.6,
+          "title": "ST collects in stride inside the channel",
+          "description": "ST receives ahead of 4 with M2 arriving on the opposite side of the box."
+        },
+        {
+          "time": 9.4,
+          "title": "ST finishes across the goalkeeper",
+          "description": "As GK commits toward the near post, ST drives low into the far left corner."
+        },
+        {
+          "time": 10.5,
+          "title": "Goal · pocket bounce and channel run",
+          "description": "GK → D2 → M2 → M1 → ST. Dropping M2 vacates the exact lane ST finishes from."
+        }
+      ],
+      "phases": [
+        {
+          "time": 0,
+          "label": "All marked"
+        },
+        {
+          "time": 2,
+          "label": "M2 drop"
+        },
+        {
+          "time": 4,
+          "label": "1-touch & spin"
+        },
+        {
+          "time": 5.3,
+          "label": "Channel pass"
+        }
+      ],
+      "trails": [
+        {
+          "start": 2,
+          "end": 4,
+          "player": 4,
+          "points": [
+            [
+              47,
+              44
+            ],
+            [
+              35,
+              41
+            ]
+          ]
+        },
+        {
+          "start": 4,
+          "end": 9.5,
+          "player": 4,
+          "points": [
+            [
+              35,
+              41
+            ],
+            [
+              50,
+              32
+            ],
+            [
+              68,
+              22
+            ],
+            [
+              84,
+              21
+            ]
+          ]
+        },
+        {
+          "start": 3.2,
+          "end": 7.6,
+          "player": 5,
+          "points": [
+            [
+              70,
+              31
+            ],
+            [
+              67,
+              37
+            ],
+            [
+              78,
+              46
+            ]
+          ]
+        }
+      ],
+      "markings": [
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 7,
+          "attacker": 1
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 8,
+          "attacker": 3
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 9,
+          "attacker": 2
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 10,
+          "attacker": 5
+        },
+        {
+          "start": 0,
+          "end": 13.5,
+          "defender": 11,
+          "attacker": 4
+        }
+      ]
+    },
+    {
+      "id": "goalkeeper-overload-pivot-third-man",
+      "status": "in-development",
+      "title": "2-2-1 · GK overload, pivot layoff, M1 finish",
+      "summary": "GK steps out with the ball to create a 6v5 overload, finds ST between the lines for a first-time set to M2, and M1 finishes the diagonal slash.",
+      "format": "6v6",
+      "formation": "2-2-1",
+      "category": "Overload",
+      "duration": 14,
+      "tags": [
+        "GK overload",
+        "Pivot layoff",
+        "Third-man slash"
+      ],
+      "overview": "Against strict man-to-man pressure, D2 recycles the ball to GK, who carries out of the penalty area between split defenders to create a 6v5 numerical superiority. Defender 5 must leave M2 to stop GK’s dribble. GK punches a vertical pass into ST, who lays off first time to the now-free M2. As ST spins right to pin 4, M1 slashes diagonally behind 2 to finish M2’s through-ball.",
+      "cues": [
+        {
+          "role": "GK · Drive to commit a marker",
+          "text": "Carry decisively out of the box until a midfielder’s marker steps out, then punch the vertical pass into ST and recover to goal."
+        },
+        {
+          "role": "ST · Pin 4 and set first time",
+          "text": "Show in the central lane as 5 steps toward GK, cushion one-touch into M2’s path, and spin right to drag 4 away from space."
+        },
+        {
+          "role": "M1 · Hold width, then slash inside",
+          "text": "Stretch 2 wide left during GK’s carry, then dart diagonally across 2’s blind side the instant ST sets M2."
+        }
+      ],
+      "note": "Stepping out with the goalkeeper turns a locked 5v5 man-marking block into a 6v5 problem. Never force the vertical pass if 5 stays on M2—keep carrying until a defender commits, and ensure D1 and D2 stay deeper as rest-defense cover until GK recovers.",
+      "scan": {
+        "start": 6.7,
+        "end": 7.2,
+        "from": 4,
+        "to": 3
+      },
+      "tracks": [
+        {
+          "name": "GK",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              8,
+              32
+            ],
+            [
+              0.7,
+              8,
+              32
+            ],
+            [
+              1.8,
+              10,
+              33
+            ],
+            [
+              3.2,
+              18,
+              34
+            ],
+            [
+              4.8,
+              28,
+              33
+            ],
+            [
+              9.5,
+              10,
+              32
+            ],
+            [
+              14,
+              9,
+              32
+            ]
+          ]
+        },
+        {
+          "name": "D1",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              24,
+              15
+            ],
+            [
+              3.2,
+              22,
+              11
+            ],
+            [
+              6,
+              24,
+              13
+            ],
+            [
+              14,
+              32,
+              15
+            ]
+          ]
+        },
+        {
+          "name": "D2",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              24,
+              49
+            ],
+            [
+              1.8,
+              22,
+              52
+            ],
+            [
+              2.2,
+              22,
+              52
+            ],
+            [
+              4.8,
+              23,
+              53
+            ],
+            [
+              14,
+              32,
+              49
+            ]
+          ]
+        },
+        {
+          "name": "M1",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              47,
+              22
+            ],
+            [
+              2.2,
+              48,
+              19
+            ],
+            [
+              5.6,
+              52,
+              12
+            ],
+            [
+              7.2,
+              65,
+              17
+            ],
+            [
+              9.4,
+              81,
+              24
+            ],
+            [
+              11.2,
+              86,
+              26
+            ],
+            [
+              14,
+              89,
+              27
+            ]
+          ]
+        },
+        {
+          "name": "M2",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              47,
+              44
+            ],
+            [
+              3.2,
+              47,
+              44
+            ],
+            [
+              4.8,
+              49,
+              46
+            ],
+            [
+              6.7,
+              51,
+              45
+            ],
+            [
+              7.2,
+              55,
+              43
+            ],
+            [
+              11.2,
+              68,
+              40
+            ],
+            [
+              14,
+              74,
+              39
+            ]
+          ]
+        },
+        {
+          "name": "ST",
+          "team": 0,
+          "keys": [
+            [
+              0,
+              70,
+              31
+            ],
+            [
+              3.2,
+              70,
+              31
+            ],
+            [
+              6,
+              62,
+              30
+            ],
+            [
+              7.6,
+              69,
+              38
+            ],
+            [
+              9.4,
+              77,
+              44
+            ],
+            [
+              14,
+              83,
+              44
+            ]
+          ]
+        },
+        {
+          "name": "GK",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              94,
+              32
+            ],
+            [
+              9.4,
+              94,
+              28
+            ],
+            [
+              11.2,
+              93,
+              22
+            ],
+            [
+              14,
+              94,
+              23
+            ]
+          ]
+        },
+        {
+          "name": "1",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              30,
+              15
+            ],
+            [
+              3.2,
+              28,
+              12
+            ],
+            [
+              6,
+              30,
+              14
+            ],
+            [
+              14,
+              38,
+              16
+            ]
+          ]
+        },
+        {
+          "name": "2",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              53,
+              22
+            ],
+            [
+              2.2,
+              54,
+              19
+            ],
+            [
+              5.6,
+              58,
+              12
+            ],
+            [
+              7.2,
+              62,
+              12
+            ],
+            [
+              9.4,
+              74,
+              17
+            ],
+            [
+              11.2,
+              80,
+              19
+            ],
+            [
+              14,
+              84,
+              21
+            ]
+          ]
+        },
+        {
+          "name": "3",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              30,
+              49
+            ],
+            [
+              1.8,
+              28,
+              53
+            ],
+            [
+              4.8,
+              29,
+              53
+            ],
+            [
+              14,
+              38,
+              49
+            ]
+          ]
+        },
+        {
+          "name": "4",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              76,
+              31
+            ],
+            [
+              3.2,
+              76,
+              31
+            ],
+            [
+              6,
+              68,
+              29
+            ],
+            [
+              7.6,
+              73,
+              35
+            ],
+            [
+              9.4,
+              80,
+              40
+            ],
+            [
+              14,
+              86,
+              40
+            ]
+          ]
+        },
+        {
+          "name": "5",
+          "team": 1,
+          "keys": [
+            [
+              0,
+              53,
+              44
+            ],
+            [
+              3.2,
+              51,
+              44
+            ],
+            [
+              4.8,
+              37,
+              40
+            ],
+            [
+              6.7,
+              45,
+              47
+            ],
+            [
+              9.4,
+              62,
+              44
+            ],
+            [
+              14,
+              76,
+              40
+            ]
+          ]
+        }
+      ],
+      "passes": [
+        {
+          "s": 0.7,
+          "e": 1.8,
+          "from": 0,
+          "to": 2,
+          "a": [
+            8,
+            32
+          ],
+          "b": [
+            22,
+            52
+          ]
+        },
+        {
+          "s": 2.2,
+          "e": 3.2,
+          "from": 2,
+          "to": 0,
+          "a": [
+            22,
+            52
+          ],
+          "b": [
+            18,
+            34
+          ]
+        },
+        {
+          "s": 4.8,
+          "e": 6,
+          "from": 0,
+          "to": 5,
+          "a": [
+            28,
+            33
+          ],
+          "b": [
+            62,
+            30
+          ]
+        },
+        {
+          "s": 6,
+          "e": 6.7,
+          "from": 5,
+          "to": 4,
+          "a": [
+            62,
+            30
+          ],
+          "b": [
+            51,
+            45
+          ]
+        },
+        {
+          "s": 7.2,
+          "e": 9.4,
+          "from": 4,
+          "to": 3,
+          "a": [
+            55,
+            43
+          ],
+          "b": [
+            81,
+            24
+          ]
+        },
+        {
+          "s": 11.2,
+          "e": 12.3,
+          "from": 3,
+          "to": "goal",
+          "a": [
+            86,
+            26
+          ],
+          "b": [
+            101,
+            38
+          ]
+        }
+      ],
+      "possessions": [
+        {
+          "start": 0,
+          "end": 0.7,
+          "player": 0
+        },
+        {
+          "start": 1.8,
+          "end": 2.2,
+          "player": 2
+        },
+        {
+          "start": 3.2,
+          "end": 4.8,
+          "player": 0
+        },
+        {
+          "start": 6.7,
+          "end": 7.2,
+          "player": 4
+        },
+        {
+          "start": 9.4,
+          "end": 11.2,
+          "player": 3
+        }
+      ],
+      "stages": [
+        {
+          "time": 0,
+          "title": "Man-to-man press locks short options",
+          "description": "All five outfield players start marked in a 2-2-1 shape."
+        },
+        {
+          "time": 0.7,
+          "title": "GK circulates to D2",
+          "description": "D1 and D2 split wide toward the touchlines to open a central carry lane."
+        },
+        {
+          "time": 2.2,
+          "title": "D2 returns to advancing GK",
+          "description": "GK steps out of the area to receive as an extra build-up player."
+        },
+        {
+          "time": 3.2,
+          "title": "GK carries forward to trigger 6v5",
+          "description": "Unmarked GK drives toward midfield, forcing 5 to leave M2 and step to the ball."
+        },
+        {
+          "time": 4.8,
+          "title": "GK punches vertical pass into ST",
+          "description": "As 5 jumps out and M1 stretches 2 wide left, GK finds ST checking between the lines."
+        },
+        {
+          "time": 6,
+          "title": "ST sets free M2 first time",
+          "description": "One-touch layoff into M2’s pocket while GK recovers safely toward goal."
+        },
+        {
+          "time": 6.7,
+          "title": "M1 slashes inside; ST spins right",
+          "description": "M2 scans upfield as M1 darts behind 2 and ST drags 4 toward the right side."
+        },
+        {
+          "time": 7.2,
+          "title": "M2 threads diagonal pass to M1",
+          "description": "The pass splits across into the central-left channel ahead of recovering 2."
+        },
+        {
+          "time": 9.4,
+          "title": "M1 bursts into the box beyond 2",
+          "description": "M1 controls in stride with a clear angle across goal."
+        },
+        {
+          "time": 11.2,
+          "title": "M1 finishes low into the far corner",
+          "description": "As GK closes the near post, M1 drives across into the bottom-right corner."
+        },
+        {
+          "time": 12.3,
+          "title": "Goal · 6v5 step-up and third-man slash",
+          "description": "GK → D2 → GK → ST → M2 → M1. Numerical superiority creates the free third man."
+        }
+      ],
+      "phases": [
+        {
+          "time": 0,
+          "label": "All marked"
+        },
+        {
+          "time": 3.2,
+          "label": "GK 6v5 carry"
+        },
+        {
+          "time": 6,
+          "label": "Pivot layoff"
+        },
+        {
+          "time": 7.2,
+          "label": "Slash & release"
+        }
+      ],
+      "trails": [
+        {
+          "start": 3.2,
+          "end": 4.8,
+          "player": 0,
+          "points": [
+            [
+              18,
+              34
+            ],
+            [
+              28,
+              33
+            ]
+          ]
+        },
+        {
+          "start": 5.6,
+          "end": 9.4,
+          "player": 3,
+          "points": [
+            [
+              52,
+              12
+            ],
+            [
+              65,
+              17
+            ],
+            [
+              81,
+              24
+            ]
+          ]
+        },
+        {
+          "start": 6,
+          "end": 9.4,
+          "player": 5,
+          "points": [
+            [
+              62,
+              30
+            ],
+            [
+              69,
+              38
+            ],
+            [
+              77,
+              44
+            ]
+          ]
         }
       ],
       "markings": [

@@ -58,6 +58,20 @@ function animate(now) {
     else frame = requestAnimationFrame(animate);
 }
 
+function statusLabel(status) {
+    return (status || 'completed') === 'completed' ? 'Completed' : 'In development';
+}
+
+function statusBadge(status) {
+    const key = status || 'completed';
+    const pill = node('span', undefined, 'fb-status');
+    pill.dataset.status = key;
+    const dot = node('i', undefined, 'fb-status-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    pill.append(dot, document.createTextNode(statusLabel(key)));
+    return pill;
+}
+
 function selectTactic(id) {
     tactic = catalog.tactics.find(item => item.id === id) || catalog.tactics[0];
     time = 0;
@@ -70,7 +84,10 @@ function selectTactic(id) {
     get('[data-shape]').textContent = `${tactic.formation} SHAPE`;
     canvas.setAttribute('aria-label', `${tactic.title}. ${tactic.summary} Read the full passing sequence below for details.`);
     slider.max = tactic.duration;
-    get('[data-tags]').replaceChildren(...[tactic.format, tactic.formation, tactic.category].map(text => node('span', text)));
+    get('[data-tags]').replaceChildren(
+        statusBadge(tactic.status),
+        ...[tactic.format, tactic.formation, tactic.category].map(text => node('span', text))
+    );
     get('[data-cues]').replaceChildren(...tactic.cues.map(cue => {
         const item = node('div', undefined, 'fb-cue');
         item.append(node('strong', cue.role), node('p', cue.text));
@@ -101,7 +118,7 @@ function filterLibrary() {
     const query = search.value.trim().toLowerCase();
     let count = 0;
     for (const item of catalog.tactics) {
-        const text = [item.title, item.summary, item.format, item.formation, item.category, ...item.tags].join(' ').toLowerCase();
+        const text = [item.title, item.summary, item.format, item.formation, item.category, statusLabel(item.status), ...item.tags].join(' ').toLowerCase();
         const visible = (!category.value || item.category === category.value) && text.includes(query);
         root.querySelector(`[data-id="${item.id}"]`).hidden = !visible;
         if (visible) count++;
