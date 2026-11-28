@@ -35,36 +35,40 @@ test('catalog entries have unique, link-safe IDs and complete timelines', () => 
     }
 });
 
-test('man-marking sequence uses the spare goalkeeper and a first-time set and return', () => {
+test('the requested GK–M1–M2–ST–M2 sequence finishes with M2', () => {
     const t = catalog.tactics[0];
-    assert.equal(t.tracks.filter(p => p.team === 0).length, 6);
-    assert.equal(t.tracks.filter(p => p.team === 1).length, 6);
-    assert.deepEqual(t.passes.map(p => [p.from, p.to]), [[0,1],[1,0],[0,1],[1,3],[3,4],[4,3],[3,'goal']]);
+    assert.deepEqual(t.passes.map(p => [p.from, p.to]), [[0,1],[1,0],[0,3],[3,4],[4,5],[5,4],[4,'goal']]);
     for (const p of t.passes) {
         assert.deepEqual(p.a, position(t.tracks[p.from].keys, p.s));
         if (p.to !== 'goal') assert.deepEqual(p.b, position(t.tracks[p.to].keys, p.e));
     }
-    assert.equal(t.passes[3].e, t.passes[4].s, 'M1 sets first time');
-    assert.equal(t.passes[4].e, t.passes[5].s, 'M2 returns first time before pressure arrives');
-    assert.ok(position(t.tracks[3].keys, 8.31)[0] > position(t.tracks[3].keys, 8.3)[0], 'M1 runs immediately');
-    const gap = time => Math.hypot(...position(t.tracks[3].keys, time).map((v, i) => v - position(t.tracks[4].keys, time)[i]));
-    assert.ok(gap(8.3) < gap(6.2), 'M2 offers close support');
+    assert.equal(t.passes[2].e, t.passes[3].s, 'M1 sets first time');
+    for (const [index, time] of [[3,5.2],[4,6.1]]) {
+        assert.ok(position(t.tracks[index].keys,time+.01)[0] > position(t.tracks[index].keys,time)[0], 'Run immediately after passing');
+    }
+    const gap = time => Math.hypot(...position(t.tracks[3].keys,time).map((v,i)=>v-position(t.tracks[4].keys,time)[i]));
+    assert.ok(gap(5.2)<gap(3.4), 'M2 supports closer to M1');
+    for(const i of [3,4]) assert.ok(position(t.tracks[i].keys,5.2)[0]<position(t.tracks[i].keys,3.4)[0], 'Both midfielders drop');
+    assert.ok(position(t.tracks[4].keys,7.3)[0]>position(t.tracks[4].keys,6.1)[0]+10, 'M2 already running before ST receives');
+    assert.ok(position(t.tracks[4].keys,9.6)[0]>position(t.tracks[11].keys,9.6)[0], 'M2 receives ahead of recovering marker');
 });
 
-test('every outfield player has a marker, with explicit transfers of pressure', () => {
-    const t = catalog.tactics[0];
-    const gap = (a, b, time) => Math.hypot(...position(t.tracks[a].keys, time).map((v, i) => v - position(t.tracks[b].keys, time)[i]));
-    const initial = t.markings.filter(m => m.start === 0);
-    assert.deepEqual(initial.map(m => m.attacker).sort(), [1,2,3,4,5]);
-    assert.equal(new Set(initial.map(m => m.defender)).size, 5);
-    for (const m of initial) assert.ok(gap(m.attacker, m.defender, 0) < 8);
-    for (let time = 0; time <= t.duration; time += 0.05) {
-        for (const [a, d] of [[2,9],[5,10],[4,11]]) assert.ok(gap(a,d,time) < 8, 'D2, ST and M2 keep their markers');
+test('all five players remain assigned a marker, including D2 and the running M2', () => {
+    const t=catalog.tactics[0];
+    assert.equal(t.tracks.filter(p=>p.team===0).length,6);
+    assert.equal(t.tracks.filter(p=>p.team===1).length,6);
+    assert.deepEqual(t.markings.map(m=>m.attacker).sort(),[1,2,3,4,5]);
+    assert.equal(new Set(t.markings.map(m=>m.defender)).size,5);
+    for(const m of t.markings){
+        assert.equal(m.start,0);assert.equal(m.end,t.duration);
+        const a=position(t.tracks[m.attacker].keys,0),d=position(t.tracks[m.defender].keys,0);
+        assert.ok(Math.hypot(a[0]-d[0],a[1]-d[1])<8);
     }
-    assert.ok(gap(7,0,5) < gap(7,1,5), '1 leaves D1 to press GK');
-    assert.ok(gap(8,1,7.6) < gap(8,3,7.6), '2 leaves M1 to press D1');
-    assert.ok(gap(8,3,7.6) > 12, 'M1 becomes available only after 2 commits');
-    assert.ok(position(t.tracks[5].keys, 7.6)[1] > 50, 'ST stretches the pitch with 4 following');
+    for(const time of [3.4,5.2,6.1]){
+        const a=position(t.tracks[4].keys,time),d=position(t.tracks[11].keys,time);
+        assert.ok(Math.hypot(a[0]-d[0],a[1]-d[1])<8,'5 follows M2 down');
+    }
+    assert.ok(position(t.tracks[11].keys,9.6)[0]>position(t.tracks[11].keys,6.5)[0]+20,'5 actively chases M2');
 });
 
 test('moving passes avoid opponent markers at mobile and desktop sizes', () => {
