@@ -162,32 +162,54 @@
     </div>
 
     <!-- Header / Navbar -->
+    @php
+        $navActive = 'font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-500/30';
+        $navIdle = 'font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80';
+        $navItems = [
+            ['href' => '/soccer', 'label' => 'Soccer', 'active' => request()->is('soccer*'), 'bolt' => false],
+            ['href' => '/utils', 'label' => 'Utils', 'active' => request()->is('utils*'), 'bolt' => true],
+            ['href' => 'https://blog.brokolidev.com', 'label' => 'Blog', 'active' => false, 'bolt' => false],
+            ['href' => 'https://history.brokolidev.com', 'label' => 'History', 'active' => false, 'bolt' => false],
+        ];
+    @endphp
     <header class="relative z-50">
         <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12 pt-6">
-            <div class="mx-auto @yield('content_container_class', 'max-w-2xl lg:max-w-4xl') flex flex-wrap gap-y-3 items-center justify-between">
+            <div class="relative mx-auto @yield('content_container_class', 'max-w-2xl lg:max-w-4xl') flex items-center justify-between">
                 <!-- Brand / Logo -->
                 <a href="/" class="group flex items-center text-zinc-900 dark:text-zinc-100 font-bold text-base tracking-tight transition-opacity duration-200 hover:opacity-80">
                     <span>brokoli<span class="text-teal-600 dark:text-teal-400 font-semibold">.dev</span></span>
                 </a>
 
-                <!-- Navigation Links & Theme Toggle -->
-                <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Main navigation">
-                    <a href="/soccer" @if(request()->is('soccer*')) aria-current="page" @endif class="px-3 py-1.5 rounded-lg text-xs {{ request()->is('soccer*') ? 'font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-500/30' : 'font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80' }} transition-all duration-200">Soccer</a>
-                    <a href="/utils" class="px-3 py-1.5 rounded-lg text-xs {{ request()->is('utils*') ? 'font-semibold text-teal-700 bg-teal-50 border border-teal-200/80 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-500/30 shadow-2xs' : 'font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80' }} transition-all duration-200">
-                        <span class="inline-flex items-center gap-1"><span>Utils</span><span class="text-amber-500 text-[10px]">⚡</span></span>
-                    </a>
-                    <a href="https://blog.brokolidev.com" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all duration-200">
-                        <span>Blog</span>
-                    </a>
-                    <a href="https://history.brokolidev.com" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all duration-200">
-                        <span>History</span>
-                    </a>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden sm:flex items-center gap-2" aria-label="Main navigation">
+                        @foreach ($navItems as $item)
+                            <a href="{{ $item['href'] }}" @if($item['active']) aria-current="page" @endif class="px-3 py-1.5 rounded-lg text-xs {{ $item['active'] ? $navActive : $navIdle }} transition-all duration-200">
+                                <span class="inline-flex items-center gap-1"><span>{{ $item['label'] }}</span>@if($item['bolt'])<span class="text-amber-500 text-[10px]">⚡</span>@endif</span>
+                            </a>
+                        @endforeach
+                    </nav>
 
                     <!-- Theme Toggle -->
                     <button type="button" id="theme-toggle" aria-label="Toggle theme" class="group flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:text-zinc-900 hover:shadow-xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 cursor-pointer active:scale-95">
                         <i class="fas fa-sun hidden dark:block text-amber-400 text-xs transition-transform duration-300 group-hover:rotate-45"></i>
                         <i class="fas fa-moon block dark:hidden text-zinc-600 text-xs transition-transform duration-300 group-hover:-rotate-12"></i>
                     </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button type="button" id="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="sm:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-all duration-200 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100 cursor-pointer active:scale-95">
+                        <i class="fas fa-bars text-xs" data-menu-icon="open"></i>
+                        <i class="fas fa-times text-xs hidden" data-menu-icon="close"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Navigation Panel -->
+                <nav id="mobile-menu" hidden aria-label="Mobile navigation" class="sm:hidden absolute right-0 top-full mt-2 w-48 rounded-xl border border-zinc-200 bg-white/95 p-1.5 shadow-lg backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/95">
+                    @foreach ($navItems as $item)
+                        <a href="{{ $item['href'] }}" @if($item['active']) aria-current="page" @endif class="flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm {{ $item['active'] ? $navActive : $navIdle }} transition-colors duration-200">
+                            <span>{{ $item['label'] }}</span>@if($item['bolt'])<span class="text-amber-500 text-[10px]">⚡</span>@endif
+                        </a>
+                    @endforeach
                 </nav>
             </div>
         </div>
@@ -428,6 +450,24 @@
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.theme = isDark ? 'dark' : 'light';
         });
+
+        // Mobile menu
+        (function () {
+            const btn = document.getElementById('mobile-menu-toggle');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            const setOpen = (open) => {
+                menu.hidden = !open;
+                btn.setAttribute('aria-expanded', String(open));
+                btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                btn.querySelector('[data-menu-icon="open"]').classList.toggle('hidden', open);
+                btn.querySelector('[data-menu-icon="close"]').classList.toggle('hidden', !open);
+            };
+            btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(menu.hidden); });
+            document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) setOpen(false); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+            window.matchMedia('(min-width: 640px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+        })();
 
         // Hacker Scramble / Cyber Decryption Typing Effect
         function scrambleText(element, targetText, duration = 850) {
