@@ -86,3 +86,151 @@
         animation: cursor-blink 0.8s step-start infinite;
     }
 }
+
+/* ==========================================================================
+   Flux-style dropdown (resources/js/dropdown.js)
+   Mirrors https://fluxui.dev/components/dropdown — button + floating menu.
+   ========================================================================== */
+.ui-dropdown {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.ui-dropdown-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ui-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0 0.75rem 0 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: left;
+    color: #27272a;
+    background-color: #fff;
+    border: 1px solid #e4e4e7;
+    border-bottom-color: rgba(212, 212, 216, 0.8);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ui-dropdown-trigger:hover { background-color: #fafafa; }
+.ui-dropdown-trigger:disabled { opacity: 0.6; cursor: default; }
+.ui-dropdown-trigger:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+.ui-dropdown-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ui-dropdown-chevron {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: #a1a1aa;
+    transition: transform 0.15s ease;
+}
+
+.ui-dropdown--open .ui-dropdown-chevron { transform: rotate(180deg); }
+
+.ui-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    z-index: 60;
+    min-width: 100%;
+    max-height: min(20rem, 60vh);
+    overflow-y: auto;
+    padding: 0.3125rem;
+    background-color: #fff;
+    border: 1px solid #e4e4e7;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+    outline: none;
+    animation: ui-dropdown-in 0.12s ease-out;
+}
+
+.ui-dropdown-menu[hidden] { display: none; }
+.ui-dropdown--up .ui-dropdown-menu { top: auto; bottom: calc(100% + 0.375rem); }
+
+@keyframes ui-dropdown-in {
+    from { opacity: 0; transform: translateY(-2px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.ui-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem 0.375rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: #27272a;
+    white-space: nowrap;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ui-dropdown-item[data-active] { background-color: #f4f4f5; }
+.ui-dropdown-item[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+
+.ui-dropdown-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: #0d9488;
+    visibility: hidden;
+}
+
+.ui-dropdown-item[aria-selected="true"] .ui-dropdown-check { visibility: visible; }
+
+.dark .ui-dropdown-trigger {
+    color: #f4f4f5;
+    background-color: #27272a;
+    border-color: #3f3f46;
+    box-shadow: none;
+}
+
+.dark .ui-dropdown-trigger:hover { background-color: #303036; }
+.dark .ui-dropdown-trigger:focus-visible { outline-color: #5eead4; }
+.dark .ui-dropdown-chevron { color: #a1a1aa; }
+
+.dark .ui-dropdown-menu {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+
+.dark .ui-dropdown-item { color: #f4f4f5; }
+.dark .ui-dropdown-item[data-active] { background-color: #3f3f46; }
+.dark .ui-dropdown-check { color: #5eead4; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-dropdown-menu { animation: none; }
+    .ui-dropdown-chevron { transition: none; }
+}

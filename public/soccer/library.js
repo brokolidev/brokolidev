@@ -175,5 +175,18 @@ get('[data-share]').addEventListener('click', async () => {
         get('[data-share]').textContent = 'Copy address bar';
     }
 });
+const libraryToggle = get('[data-library-toggle]');
+const libraryBody = get('[data-library-body]');
+const compact = window.matchMedia('(max-width: 760px)');
+function setLibraryOpen(open) {
+    libraryToggle.setAttribute('aria-expanded', String(open));
+    libraryBody.hidden = !open;
+    if (open) drawPreviews();
+}
+libraryToggle.addEventListener('click', () => setLibraryOpen(libraryBody.hidden));
+root.querySelectorAll('[data-id]').forEach(link => link.addEventListener('click', () => {
+    if (compact.matches) setLibraryOpen(false);
+}));
+setLibraryOpen(!compact.matches);
 selectTactic(selectedHash());
 new ResizeObserver(() => { render(); drawPreviews(); }).observe(root);

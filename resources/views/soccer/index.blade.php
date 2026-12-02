@@ -26,7 +26,13 @@
     </header>
     <div class="fb-layout">
         <aside class="fb-library" aria-label="Tactic library">
-            <div class="fb-section-label"><h2>Library</h2><span data-count>{{ count($catalog['tactics']) }}</span></div>
+            <div class="fb-section-label">
+                <h2><button type="button" class="fb-collapse" aria-expanded="true" aria-controls="tactic-library-body" data-library-toggle>
+                    <span>Library</span>
+                    <span class="fb-collapse-meta"><span data-count>{{ count($catalog['tactics']) }}</span><svg class="fb-collapse-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg></span>
+                </button></h2>
+            </div>
+            <div id="tactic-library-body" class="fb-library-body" data-library-body>
             <label class="fb-label" for="tactic-search">Search patterns</label>
             <input id="tactic-search" class="fb-input" type="search" placeholder="Search tactics or tags…" autocomplete="off">
             <label class="fb-label" for="tactic-category">Category</label>
@@ -51,6 +57,7 @@
             </div>
             <p class="fb-empty" data-empty hidden>No matching patterns. Try another search or category.</p>
             <p class="fb-library-note">A growing collection of patterns to take onto the pitch.</p>
+            </div>
         </aside>
         <section class="fb-detail" aria-labelledby="tactic-title">
             <div class="fb-detail-heading"><div class="fb-tags" data-tags></div><button class="fb-button fb-quiet" type="button" data-share>Copy link</button></div>
