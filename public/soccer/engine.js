@@ -5,13 +5,8 @@ export function position(keys,time){
  }
  return keys.at(-1).slice(1);
 }
-export function ballPosition(tactic,time){
- const pass=tactic.passes.find(p=>time>=p.s&&time<=p.e);
- if(pass){const u=(time-pass.s)/(pass.e-pass.s);return pass.a.map((v,i)=>v+(pass.b[i]-v)*u)}
- const possession=tactic.possessions.find(p=>time>=p.start&&time<=p.end);
- if(possession)return position(tactic.tracks[possession.player].keys,time);
- return tactic.passes.at(-1).b;
-}
+/** The ball has its own baked track: it slows as it rolls and is touched ahead by a dribbler. */
+export function ballPosition(tactic,time){return position(tactic.ball,time)}
 export function drawPitch(canvas,tactic,time,{lanes=true,thumbnail=false,width=canvas.clientWidth}={}){
  if(width<=0)return;
 const w=width,h=thumbnail?105:Math.max(250,w*.52),pad=19,fw=w-2*pad,fh=h-32;
@@ -43,7 +38,8 @@ if(lanes&&!thumbnail){
 for(const p of tactic.passes)if(!thumbnail&&time>=p.s&&time<=p.e+.2)path([p.a,p.b],'#ffdc42',2.5);
 const radius=thumbnail?3.5:w<480?9:12;
 ctx.font=`600 ${w<480?10:11}px system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
-for(const tr of tactic.tracks){const p=position(tr.keys,time),x=X(p[0]),y=Y(p[1]);
+// Opponents first, so our labels stay readable when players are close.
+for(const tr of [...tactic.tracks].sort((a,b)=>b.team-a.team)){const p=position(tr.keys,time),x=X(p[0]),y=Y(p[1]);
 ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
 ctx.fillStyle=tr.name==='GK'?(tr.team?'#ff861d':'#f5c600'):(tr.team?opp:team);ctx.fill();ctx.strokeStyle='#f5fff8';ctx.lineWidth=1.6;ctx.stroke();
 ctx.fillStyle=tr.name==='GK'&&!tr.team?'#142b22':'#fff';if(!thumbnail)ctx.fillText(tr.name,x,y+.3);
@@ -51,7 +47,7 @@ ctx.fillStyle=tr.name==='GK'&&!tr.team?'#142b22':'#fff';if(!thumbnail)ctx.fillTe
 // Draw a soccer ball with polygon panels instead of relying on an emoji font.
 if(thumbnail)return;
 const b=ballPosition(tactic,time),bx=X(b[0]),by=Y(b[1]),r=w<480?6:7;
-ctx.save();ctx.translate(bx,by);ctx.rotate(time*2);
+ctx.save();ctx.translate(bx,by);ctx.rotate((b[0]+b[1])*.8);
 ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#17202a';ctx.lineWidth=1;ctx.stroke();ctx.clip();
 function pent(cx,cy,rad){ctx.beginPath();for(let i=0;i<5;i++){let a=-Math.PI/2+i*Math.PI*2/5;let x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fillStyle='#17202a';ctx.fill()}
 pent(0,0,2.8);for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;ctx.beginPath();ctx.moveTo(Math.cos(a)*2.8,Math.sin(a)*2.8);ctx.lineTo(Math.cos(a)*7,Math.sin(a)*7);ctx.stroke();pent(Math.cos(a)*7,Math.sin(a)*7,2.5)}ctx.restore();

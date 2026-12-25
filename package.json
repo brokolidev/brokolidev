@@ -8,6 +8,7 @@
     "production": "cross-env NODE_ENV=production node_modules/webpack/bin/webpack.js --no-progress --config=node_modules/laravel-mix/setup/webpack.config.js",
     "dev": "vite",
     "build": "vite build",
+    "bake:soccer": "node scripts/bake-soccer.mjs",
     "test:soccer": "node --test tests/soccer/*.test.mjs"
   },
   "type": "module",

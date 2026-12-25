@@ -72,6 +72,7 @@
                 <div class="fb-playback"><label class="fb-sr-only" for="tactic-time">Animation position</label><input id="tactic-time" type="range" min="0" max="{{ $catalog['tactics'][0]['duration'] }}" step="0.01" value="0"><output data-clock for="tactic-time">0.0 / {{ number_format($catalog['tactics'][0]['duration'], 1) }} s</output></div>
                 <div class="fb-legend"><span><i class="fb-dot fb-blue"></i> Our team</span><span><i class="fb-dot fb-red"></i> Opponents</span><span><i class="fb-pass-line"></i> Pass</span><span><i class="fb-run-line"></i> Movement</span><span><i class="fb-mark-line"></i> Marking</span></div>
             </div>
+            <p class="fb-library-note">1× is real time on a 55 × 35 m pitch. Players accelerate, brake and react at amateur match speeds, and passes slow down as they roll.</p>
             <div class="fb-phases" data-phases aria-label="Jump to a phase"></div>
             <div class="fb-scene" aria-live="polite" aria-atomic="true"><strong data-scene-title></strong><p data-scene-description></p></div>
             <div class="fb-notes">

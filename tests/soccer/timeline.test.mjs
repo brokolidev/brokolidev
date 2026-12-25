@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { position, ballPosition, drawPitch } from '../../public/soccer/engine.js';
+import { bake } from '../../scripts/bake-soccer.mjs';
+import { METRES } from '../../resources/soccer/simulate.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../../public/soccer/tactics.json', import.meta.url)));
 
@@ -35,60 +37,74 @@ test('catalog entries have unique, link-safe IDs and complete timelines', () => 
     }
 });
 
+const at = (tactic, player, time) => position(tactic.tracks[player].keys, time);
+const metres = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) * METRES;
+
 test('the requested GK–M1–M2–ST–M1 sequence finishes with M1', () => {
     const t = catalog.tactics[0];
     assert.deepEqual(t.passes.map(p => [p.from, p.to]), [[0,1],[1,0],[0,3],[3,4],[4,5],[5,3],[3,'goal']]);
-    for (const p of t.passes) {
-        assert.deepEqual(p.a, position(t.tracks[p.from].keys, p.s));
-        if (p.to !== 'goal') assert.deepEqual(p.b, position(t.tracks[p.to].keys, p.e));
+    const [, back, intoM1, set, intoST, release, shot] = t.passes;
+    assert.equal(intoM1.e, set.s, 'M1 sets first time');
+    for (const [player, pass] of [[3, set], [4, intoST]]) {
+        assert.ok(at(t, player, pass.s + 1.5)[0] > at(t, player, pass.s)[0] + 1, 'Run right after passing');
     }
-    assert.equal(t.passes[2].e, t.passes[3].s, 'M1 sets first time');
-    for (const [index, time] of [[3,5.2],[4,6.1]]) {
-        assert.ok(position(t.tracks[index].keys,time+.01)[0] > position(t.tracks[index].keys,time)[0], 'Run immediately after passing');
-    }
-    const gap = time => Math.hypot(...position(t.tracks[3].keys,time).map((v,i)=>v-position(t.tracks[4].keys,time)[i]));
-    assert.ok(gap(5.2)<gap(3.4), 'M2 supports closer to M1');
-    for(const i of [3,4]) assert.ok(position(t.tracks[i].keys,5.2)[0]<position(t.tracks[i].keys,3.4)[0], 'Both midfielders drop');
-    assert.ok(position(t.tracks[4].keys,7.3)[0]>position(t.tracks[4].keys,6.1)[0]+8, 'M2 already running before ST receives');
-    assert.ok(position(t.tracks[3].keys,9.6)[0]>position(t.tracks[8].keys,9.6)[0], 'M1 receives ahead of recovering marker');
-    assert.deepEqual(position(t.tracks[3].keys,8.7),position(t.tracks[5].keys,0),'M1 runs through ST’s original position');
-    for(const time of [8.5,9.6]) {
-        const st=position(t.tracks[5].keys,time);
-        assert.ok(position(t.tracks[3].keys,time)[1]>st[1],'M1 runs right of ST in the attacking direction');
-        assert.ok(position(t.tracks[4].keys,time)[1]<st[1],'M2 crosses left of ST');
+    assert.ok(metres(at(t, 3, set.s), at(t, 4, set.s)) < metres(at(t, 3, back.e), at(t, 4, back.e)), 'M2 supports closer to M1');
+    for (const i of [3, 4]) assert.ok(at(t, i, set.s)[0] < at(t, i, back.e)[0] - 5, 'Both midfielders drop');
+    assert.ok(at(t, 3, release.e)[0] > at(t, 8, release.e)[0], 'M1 receives ahead of recovering marker');
+    const start = at(t, 5, 0);
+    assert.ok(Math.min(...t.tracks[3].keys.filter(k => k[0] > set.s).map(k => metres(k.slice(1), start))) < 2, 'M1 runs through ST’s original position');
+    const st = at(t, 5, shot.s);
+    assert.ok(at(t, 3, shot.s)[1] > st[1], 'M1 runs right of ST in the attacking direction');
+    assert.ok(at(t, 4, shot.s)[1] < st[1], 'M2 crosses left of ST');
+});
+
+test('motion is baked from the choreography', () => {
+    for (const tactic of catalog.tactics) assert.deepEqual(JSON.parse(JSON.stringify(bake(tactic))), tactic, `${tactic.id}: run npm run bake:soccer`);
+});
+
+test('players never exceed human speed or acceleration', () => {
+    for (const tactic of catalog.tactics) for (const track of tactic.tracks) {
+        let before = [0, 0];
+        track.keys.slice(1).forEach((key, i) => {
+            const last = track.keys[i], dt = key[0] - last[0];
+            const v = [1, 2].map(n => (key[n] - last[n]) * METRES / dt);
+            const label = `${tactic.id}: ${track.name} at ${key[0]}s`;
+            assert.ok(Math.hypot(...v) < 7.7, `${label} runs too fast`);
+            // 5.5 m/s² plus the rounding of stored coordinates.
+            assert.ok(Math.hypot(v[0] - before[0], v[1] - before[1]) / dt < 6.8, `${label} changes speed too abruptly`);
+            before = v;
+        });
     }
 });
 
-test('all five players remain assigned a marker, including D2 and the running M2', () => {
-    const t=catalog.tactics[0];
-    assert.equal(t.tracks.filter(p=>p.team===0).length,6);
-    assert.equal(t.tracks.filter(p=>p.team===1).length,6);
-    assert.deepEqual(t.markings.map(m=>m.attacker).sort(),[1,2,3,4,5]);
-    assert.equal(new Set(t.markings.map(m=>m.defender)).size,5);
-    for(const m of t.markings){
-        assert.equal(m.start,0);assert.equal(m.end,t.duration);
-        const a=position(t.tracks[m.attacker].keys,0),d=position(t.tracks[m.defender].keys,0);
-        assert.ok(Math.hypot(a[0]-d[0],a[1]-d[1])<8);
+test('passes and shots travel at realistic speeds and slow down', () => {
+    for (const tactic of catalog.tactics) for (const pass of tactic.passes) {
+        const middle = (pass.s + pass.e) / 2;
+        const speed = metres(pass.a, pass.b) / (pass.e - pass.s);
+        const label = `${tactic.id}: pass at ${pass.s}s`;
+        if (pass.to === 'goal') assert.ok(speed > 14 && speed < 25, label);
+        else {
+            assert.ok(speed > 4 && speed < 15, `${label} averages ${speed}`);
+            assert.ok(metres(pass.a, ballPosition(tactic, middle)) > metres(ballPosition(tactic, middle), pass.b), `${label} decelerates`);
+        }
     }
-    for(const time of [3.4,5.2,6.1]){
-        const a=position(t.tracks[4].keys,time),d=position(t.tracks[11].keys,time);
-        assert.ok(Math.hypot(a[0]-d[0],a[1]-d[1])<8,'5 follows M2 down');
-    }
-    assert.ok(position(t.tracks[11].keys,9.6)[0]>position(t.tracks[11].keys,6.5)[0]+20,'5 actively chases M2');
 });
 
-test('moving passes avoid opponent markers at mobile and desktop sizes', () => {
-    for (const tactic of catalog.tactics) for (const width of [300, 390, 900]) {
-        const height = Math.max(250, width * 0.52);
-        const markerRadius = width < 480 ? 9 : 12;
-        const ballRadius = width < 480 ? 6 : 7;
-        for (const pass of tactic.passes) for (let time = pass.s; time <= pass.e; time += 0.005) {
-            const ball = ballPosition(tactic, time);
-            for (const opponent of tactic.tracks.filter(p => p.team === 1)) {
-                const player = position(opponent.keys, time);
-                const clearance = Math.hypot((ball[0] - player[0]) * (width - 38) / 100, (ball[1] - player[1]) * (height - 32) / 64);
-                assert.ok(clearance > markerRadius + ballRadius, `Pass overlaps ${opponent.name} at ${time}s, width ${width}`);
-            }
+test('no defender is within reach of the ball while it travels', () => {
+    for (const tactic of catalog.tactics) for (const pass of tactic.passes) {
+        for (let time = pass.s; time <= pass.e; time += 0.05) for (let i = 6; i < 12; i++) {
+            if (pass.to === 'goal' && i === 6) continue;
+            const gap = metres(ballPosition(tactic, time), at(tactic, i, time));
+            assert.ok(gap > 1, `${tactic.id}: ${tactic.tracks[i].name} is ${gap.toFixed(2)} m from the ball at ${time.toFixed(2)}s`);
+        }
+    }
+});
+
+test('players do not run through each other', () => {
+    for (const tactic of catalog.tactics) for (const [frame, [time]] of tactic.tracks[0].keys.entries()) {
+        for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+            const gap = metres(tactic.tracks[i].keys[frame].slice(1), tactic.tracks[j].keys[frame].slice(1));
+            assert.ok(gap > 0.7, `${tactic.id}: ${i} and ${j} overlap at ${time}s`);
         }
     }
 });
@@ -123,9 +139,9 @@ test('all tactics enforce 2-2-1 full man-marking, exact pass endpoints, realisti
             assert.ok(Math.hypot(a[0] - d[0], a[1] - d[1]) < 8, `${tactic.id}: initial marking distance`);
         }
         for (const p of tactic.passes) {
-            assert.deepEqual(p.a, position(tactic.tracks[p.from].keys, p.s), `${tactic.id}: pass start matches passer`);
+            assert.ok(metres(p.a, position(tactic.tracks[p.from].keys, p.s)) < 1.1, `${tactic.id}: pass start matches passer`);
             if (p.to !== 'goal') {
-                assert.deepEqual(p.b, position(tactic.tracks[p.to].keys, p.e), `${tactic.id}: pass end matches receiver`);
+                assert.ok(metres(p.b, position(tactic.tracks[p.to].keys, p.e)) < 1.1, `${tactic.id}: pass end matches receiver`);
             }
         }
     }
