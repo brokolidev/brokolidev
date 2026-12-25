@@ -113,6 +113,15 @@ test('the final pass never goes to a double-marked player', () => {
     }
 });
 
+test('the switch reaches D1 facing forward, not with a defender on his back', () => {
+    const t = catalog.tactics.find(item => item.id === 'overload-switch-weakside-isolation');
+    for (const react of [0.2, 0.25, 0.3, 0.35, 0.4]) {
+        const played = bake(t, react), pass = played.passes.find(p => p.from === 0 && p.to === 1);
+        assert.ok(markers(played, 1, pass.e)[0] > 3.5, `D1 is marked tightly (reaction ${react})`);
+        assert.ok((pass.b[0] - pass.a[0]) * METRES < 3, 'the ball comes across D1, not from behind the play');
+    }
+});
+
 test('the switch play finds its finisher in space', () => {
     const t = catalog.tactics.find(item => item.id === 'overload-switch-weakside-isolation');
     for (const react of [0.2, 0.25, 0.3, 0.35, 0.4]) {
