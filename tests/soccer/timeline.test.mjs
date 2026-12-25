@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { advance, position, ballPosition, drawPitch } from '../../public/soccer/engine.js';
 import { bake } from '../../scripts/bake-soccer.mjs';
 import { assess } from '../../resources/soccer/assess.mjs';
+import { review } from '../../resources/soccer/rules.mjs';
 import { METRES } from '../../resources/soccer/simulate.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../../public/soccer/tactics.json', import.meta.url)));
@@ -100,6 +101,19 @@ test('plays beat defenders who react on their own, whether quickly or slowly', (
         assert.ok(shot.lane > 0.8, `${label}: shot is blocked`);
         assert.ok(shot.pressure > 1.5, `${label}: shooter is under pressure`);
         assert.ok(shot.behind >= 3, `${label}: open to a counter-attack`);
+    }
+});
+
+test('every tactic follows the shared rules, however quickly the defence reacts', () => {
+    for (const tactic of catalog.tactics) for (const react of [0.2, 0.25, 0.3, 0.35, 0.4]) {
+        const broken = review(bake(tactic, react)).map(b => `${b.rule} ${b.pass} (${b.short.toFixed(2)} short) ${b.detail}`);
+        assert.deepEqual(broken, [], `${tactic.id} at ${react}s`);
+    }
+});
+
+test('nobody leaves the pitch', () => {
+    for (const { id, tracks } of catalog.tactics) for (const { name, keys } of tracks) for (const [time, x, y] of keys) {
+        assert.ok(x > 0 && x < 100 && y > 0 && y < 64, `${id}: ${name} is off the pitch at ${time}s`);
     }
 });
 

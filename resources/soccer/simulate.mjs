@@ -204,7 +204,7 @@ function simulateDefence(starts, attack, ball, marks, react) {
                 speed = clamp(len(man.v) + 1.8, 3, 7.2);
                 pace = man.v; // Run with a runner instead of only chasing the spot they left.
             }
-            target = [target[0], clamp(target[1], 1.5, 62.5)]; // Stay on the pitch.
+            target = [Math.min(target[0], 95), clamp(target[1], 1.5, 62.5)]; // Stay on the pitch, in front of the goal.
             let wanted = clip(add(arrive(body, target, speed), pace), Math.max(speed, len(pace)));
             for (const other of [...history[i], ...out[i].filter((_, n) => n !== d)]) {
                 // Look 0.7 s ahead and step around people instead of running through them.
@@ -213,6 +213,10 @@ function simulateDefence(starts, attack, ball, marks, react) {
                 const closest = add(off, drift, soon), near = len(closest);
                 if (near < 1.5) wanted = add(wanted, unit(near > 0.2 ? closest : off), (1.5 - near) * 7);
             }
+            // Nobody defends from outside the lines.
+            if (body.p[1] < 2.5) wanted[1] = Math.max(wanted[1], (2.5 - body.p[1]) * 3);
+            if (body.p[1] > 61.5) wanted[1] = Math.min(wanted[1], (61.5 - body.p[1]) * 3);
+            if (body.p[0] > 95) wanted[0] = Math.min(wanted[0], (95 - body.p[0]) * 2);
             step(body, wanted);
         });
     }
