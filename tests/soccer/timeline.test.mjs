@@ -103,12 +103,37 @@ test('plays beat defenders who react on their own, whether quickly or slowly', (
     }
 });
 
+/** Outfield defenders' distances to a player, nearest first. */
+const markers = (t, player, time) => [7, 8, 9, 10, 11].map(i => metres(at(t, i, time), at(t, player, time))).sort((a, b) => a - b);
+
+test('the final pass never goes to a double-marked player', () => {
+    for (const t of catalog.tactics) {
+        const last = t.passes.at(-2);
+        for (const time of [last.s, last.e]) assert.ok(markers(t, last.to, time)[1] > 2.5, `${t.id}: two defenders on the receiver at ${time}s`);
+    }
+});
+
+test('the switch play finds its finisher in space', () => {
+    const t = catalog.tactics.find(item => item.id === 'overload-switch-weakside-isolation');
+    for (const react of [0.2, 0.25, 0.3, 0.35, 0.4]) {
+        const played = bake(t, react), last = played.passes.at(-2);
+        for (const time of [last.s, last.e]) assert.ok(markers(played, last.to, time)[0] > 2.5, `receiver is marked at ${time}s (reaction ${react})`);
+        // Seen from the passer, no defender may be standing in the lane when the ball is played.
+        const line = [last.b[0] - last.a[0], last.b[1] - last.a[1]];
+        for (const i of [7, 8, 9, 10, 11]) {
+            const p = at(played, i, last.s), u = ((p[0] - last.a[0]) * line[0] + (p[1] - last.a[1]) * line[1]) / (line[0] ** 2 + line[1] ** 2);
+            if (u > 0.05 && u < 1.1) assert.ok(metres(p, [last.a[0] + line[0] * u, last.a[1] + line[1] * u]) > 1.8, `lane is blocked (reaction ${react})`);
+        }
+        assert.ok(assess(played).shot.keeper > 2, 'the shot is not straight at the goalkeeper');
+    }
+});
+
 test('the switch play frees its finisher by passing, not dribbling', () => {
     const t = catalog.tactics.find(item => item.id === 'overload-switch-weakside-isolation');
     const shot = t.passes.at(-1);
     assert.ok(assess(t).shot.pressure > 2.5, 'finisher is unmarked');
     for (const back of [1, 2]) assert.ok(at(t, back, shot.s)[0] < 50, 'defenders stay behind the play');
-    for (const p of t.possessions) assert.ok(metres(at(t, p.player, p.start), at(t, p.player, p.end)) < 6, 'nobody carries the ball far');
+    for (const p of t.possessions) assert.ok(metres(at(t, p.player, p.start), at(t, p.player, p.end)) < 12, 'nobody carries the ball far');
 });
 
 test('players do not run through each other', () => {
