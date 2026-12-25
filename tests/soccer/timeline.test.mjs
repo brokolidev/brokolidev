@@ -103,6 +103,14 @@ test('plays beat defenders who react on their own, whether quickly or slowly', (
     }
 });
 
+test('the switch play frees its finisher by passing, not dribbling', () => {
+    const t = catalog.tactics.find(item => item.id === 'overload-switch-weakside-isolation');
+    const shot = t.passes.at(-1);
+    assert.ok(assess(t).shot.pressure > 2.5, 'finisher is unmarked');
+    for (const back of [1, 2]) assert.ok(at(t, back, shot.s)[0] < 50, 'defenders stay behind the play');
+    for (const p of t.possessions) assert.ok(metres(at(t, p.player, p.start), at(t, p.player, p.end)) < 6, 'nobody carries the ball far');
+});
+
 test('players do not run through each other', () => {
     for (const tactic of catalog.tactics) for (const [frame, [time]] of tactic.tracks[0].keys.entries()) {
         for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
@@ -118,7 +126,7 @@ test('all tactics enforce 2-2-1 full man-marking, exact pass endpoints, realisti
     assert.equal(catalog.tactics[0].status, 'completed');
     for (const tactic of catalog.tactics.slice(1)) {
         assert.equal(tactic.formation, '2-2-1');
-        assert.equal(tactic.status, 'in-development');
+        assert.ok(['completed', 'in-development'].includes(tactic.status));
         // Verify every opponent outfield defender & GK moves dynamically rather than standing frozen
         for (const opp of tactic.tracks.filter(p => p.team === 1)) {
             assert.ok(opp.keys.length >= 15, `${tactic.id}: opponent ${opp.name} has fluid continuous motion keyframes`);

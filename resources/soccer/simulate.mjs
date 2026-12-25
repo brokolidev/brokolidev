@@ -189,7 +189,7 @@ function simulateDefence(starts, attack, ball, marks, react) {
             const man = history[seen][marks[d]];
             const metres = len(sub(watched, man.p)) * METRES;
             const chance = pass && pass.to !== 'goal' && cutOut(body, ball, i, pass);
-            let target, speed;
+            let target, speed, pace = [0, 0];
             if (chance) { target = chance; speed = 7.5; }
             else if (d === cover) { target = block; speed = 6; }
             else if (marks[d] !== holder && watched[0] > man.p[0] + 10) {
@@ -202,8 +202,10 @@ function simulateDefence(starts, attack, ball, marks, react) {
                 // Away from the ball, shade toward it to help cover the middle.
                 target = add(target, clip(sub(watched, man.p), 1), clamp((metres - 8) * 0.25, 0, 4));
                 speed = clamp(len(man.v) + 1.8, 3, 7.2);
+                pace = man.v; // Run with a runner instead of only chasing the spot they left.
             }
-            let wanted = arrive(body, target, speed);
+            target = [target[0], clamp(target[1], 1.5, 62.5)]; // Stay on the pitch.
+            let wanted = clip(add(arrive(body, target, speed), pace), Math.max(speed, len(pace)));
             for (const other of [...history[i], ...out[i].filter((_, n) => n !== d)]) {
                 // Look 0.7 s ahead and step around people instead of running through them.
                 const off = sub(body.p, other.p).map(n => n * METRES), drift = sub(body.v, other.v);
