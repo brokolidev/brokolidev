@@ -7,6 +7,8 @@ export function position(keys,time){
 }
 /** The ball has its own baked track: it slows as it rolls and is touched ahead by a dribbler. */
 export function ballPosition(tactic,time){return position(tactic.ball,time)}
+/** Next playback time. The first frame can be stamped just before the click, so elapsed may be negative. */
+export function advance(time,elapsed,speed,duration){return Math.min(duration,time+Math.max(0,Math.min(elapsed,.1))*speed)}
 export function drawPitch(canvas,tactic,time,{lanes=true,thumbnail=false,width=canvas.clientWidth}={}){
  if(width<=0)return;
 const w=width,h=thumbnail?105:Math.max(250,w*.52),pad=19,fw=w-2*pad,fh=h-32;

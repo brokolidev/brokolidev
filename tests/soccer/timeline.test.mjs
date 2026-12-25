@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { position, ballPosition, drawPitch } from '../../public/soccer/engine.js';
+import { advance, position, ballPosition, drawPitch } from '../../public/soccer/engine.js';
 import { bake } from '../../scripts/bake-soccer.mjs';
 import { METRES } from '../../resources/soccer/simulate.mjs';
 
@@ -155,4 +155,11 @@ test('Canvas renders timeline stages and previews without an SVG dependency', ()
         drawPitch(canvas, tactic, 0, { thumbnail: true });
         assert.ok(canvas.width > 0 && canvas.height > 0);
     }
+});
+
+test('playback never moves before the start or past the end', () => {
+    assert.equal(advance(0, -0.008, 1, 10), 0, 'first frame stamped before the click');
+    assert.equal(advance(1, 0.05, 2, 10), 1.1);
+    assert.equal(advance(1, 5, 1, 10), 1.1, 'a stalled tab does not skip ahead');
+    assert.equal(advance(9.99, 0.1, 1, 10), 10);
 });

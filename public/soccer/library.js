@@ -1,4 +1,4 @@
-import { drawPitch } from './engine.js';
+import { advance, drawPitch } from './engine.js';
 
 const root = document.getElementById('soccer-library');
 const catalog = JSON.parse(document.getElementById('soccer-catalog').textContent);
@@ -51,7 +51,7 @@ function seek(value) {
 
 function animate(now) {
     if (!playing) return;
-    time = Math.min(tactic.duration, time + Math.min((now - previousFrame) / 1000, 0.1) * Number(speed.value));
+    time = advance(time, (now - previousFrame) / 1000, Number(speed.value), tactic.duration);
     previousFrame = now;
     render();
     if (time >= tactic.duration) pause();
