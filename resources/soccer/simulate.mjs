@@ -135,47 +135,81 @@ function simulateBall(attack) {
     return ball;
 }
 
-function simulateDefence(starts, plan, attack, ball, marks) {
-    const { history, passes, events } = attack;
+const REACH = 0.8; // Metres a defender can stretch to cut a pass out.
+
+/** First point of a travelling pass this defender can reach in time, if any. */
+function cutOut(body, ball, i, pass) {
+    const last = Math.round(pass.e / DT) - 5; // The receiver shields the final metre.
+    for (let k = i + 1; k <= last; k++) {
+        const u = (k - i) * DT, gap = sub(ball[k], body.p), metres = len(gap) * METRES;
+        const v = body.v[0] * unit(gap)[0] + body.v[1] * unit(gap)[1];
+        // Speed builds toward 7 m/s over roughly a second.
+        const cover = 7 * u - (7 - clamp(v, -3, 7)) * 1.1 * (1 - Math.exp(-u / 1.1));
+        if (cover + REACH >= metres) return ball[k];
+    }
+}
+
+/**
+ * The defence follows no script. Every defender marks goal-side, attacks passes they can reach, leaves their
+ * player to stop an unopposed carrier, and sprints back behind the ball once play has gone past them.
+ */
+function simulateDefence(starts, attack, ball, marks, react) {
+    const { history, passes } = attack;
     const bodies = starts.map(p => ({ p: [...p], v: [0, 0] }));
     const out = [];
     const shot = passes.at(-1);
-    const at = ([event, delay = 0]) => events[event] + delay;
-    const jobs = (plan.defence || []).map(job => ({ ...job, from: at(job.from), until: at(job.until) }));
+    let cover = 0, coverUntil = 0;
     for (let i = 0; i < history.length; i++) {
         const t = i * DT;
         out.push(bodies.map(body => ({ p: [...body.p], v: [...body.v] })));
+        const seen = Math.max(0, i - Math.round(react / DT));
+        const pass = passes.find(p => t >= p.s + react && t < p.e);
+        const known = passes.findLast(p => p.s <= t - react);
+        const holder = known ? (known.to === 'goal' ? known.from : known.to) : passes[0].from;
+        const carrier = history[seen][holder], watched = ball[seen];
+        const block = add(add(carrier.p, carrier.v, 0.3 / METRES), unit(sub(GOAL, carrier.p)), 2 / METRES);
+        const ahead = body => len(sub(body.p, GOAL)) < len(sub(carrier.p, GOAL)) - 1;
+        const owner = bodies.findIndex((_, d) => d && marks[d] === holder);
+        const beaten = holder === 0 ? carrier.p[0] > 17.5 : !ahead(bodies[owner]) || len(sub(bodies[owner].p, block)) * METRES > 5;
+        if (!beaten && t > coverUntil) cover = 0;
+        else if (beaten && !(cover && cover !== owner && (holder === 0 || ahead(bodies[cover])))) {
+            // Whoever is closest steps out, and sees it through while still goal-side.
+            const free = bodies.map((body, d) => [d, len(sub(body.p, block))]).filter(([d]) => d && d !== owner && (holder === 0 || ahead(bodies[d])));
+            cover = free.sort((x, y) => x[1] - y[1])[0]?.[0] ?? 0;
+            coverUntil = t + 0.8;
+        }
         bodies.forEach((body, d) => {
             if (d === 0) {
                 // Goalkeeper: stay between ball and goal, then react to the shot.
                 if (t >= shot.s + 0.25) return step(body, t < shot.e + 0.1 ? unit(sub([98.5, shot.b[1]], body.p)).map(n => n * 4.5) : [0, 0]);
-                const seen = ball[Math.max(0, i - 10)], away = len(sub(seen, GOAL)) * METRES;
-                const spot = add(GOAL, unit(sub(seen, GOAL)), clamp(1.2 + away * 0.12, 1.5, 4) / METRES);
+                const at = ball[Math.max(0, i - 10)], away = len(sub(at, GOAL)) * METRES;
+                const spot = add(GOAL, unit(sub(at, GOAL)), clamp(1.2 + away * 0.12, 1.5, 4) / METRES);
                 return step(body, arrive(body, spot, 4));
             }
-            const job = jobs.find(j => j.defender === d && t >= j.from && t < j.until);
-            const delay = job?.delay ?? 0.3; // Seeing a movement and reacting to it takes time.
-            const seen = Math.max(0, i - Math.round(delay / DT));
-            const man = history[seen][job?.mark ?? marks[d]], watched = ball[seen];
-            let target, speed = 7.2;
-            if (job?.to) { target = job.to; speed = job.speed ?? 4; }
-            else {
-                const metres = len(sub(watched, man.p)) * METRES;
-                const gap = job?.gap ?? plan.gap?.[d] ?? clamp(1.7 + (metres - 6) * 0.13, 1.7, 3.6);
-                const goalSide = unit(sub(GOAL, man.p));
-                target = add(add(man.p, man.v, 0.3 / METRES), goalSide, gap / METRES);
+            const man = history[seen][marks[d]];
+            const metres = len(sub(watched, man.p)) * METRES;
+            const chance = pass && pass.to !== 'goal' && cutOut(body, ball, i, pass);
+            let target, speed;
+            if (chance) { target = chance; speed = 7.5; }
+            else if (d === cover) { target = block; speed = 6; }
+            else if (marks[d] !== holder && watched[0] > man.p[0] + 10) {
+                // Play has gone past: get back between the ball and the middle of the goal.
+                target = [Math.min(93, watched[0] + (100 - watched[0]) * 0.45), 32 + (man.p[1] - 32) * 0.3];
+                speed = 6;
+            } else {
+                const gap = marks[d] === holder ? 1.8 : clamp(1.7 + (metres - 6) * 0.13, 1.7, 3.6);
+                target = add(add(man.p, man.v, 0.3 / METRES), unit(sub(GOAL, man.p)), gap / METRES);
                 // Away from the ball, shade toward it to help cover the middle.
                 target = add(target, clip(sub(watched, man.p), 1), clamp((metres - 8) * 0.25, 0, 4));
-                if (job?.shade) target = add(target, job.shade);
-                speed = job?.speed ?? clamp(len(man.v) + 1.8, 3, 7.2);
+                speed = clamp(len(man.v) + 1.8, 3, 7.2);
             }
             let wanted = arrive(body, target, speed);
             for (const other of [...history[i], ...out[i].filter((_, n) => n !== d)]) {
                 // Look 0.7 s ahead and step around people instead of running through them.
                 const off = sub(body.p, other.p).map(n => n * METRES), drift = sub(body.v, other.v);
                 const soon = clamp(-(off[0] * drift[0] + off[1] * drift[1]) / Math.max(0.01, len(drift) ** 2), 0, 0.7);
-                const closest = add(off, drift, soon), metres = len(closest);
-                if (metres < 1.5) wanted = add(wanted, unit(metres > 0.2 ? closest : off), (1.5 - metres) * 7);
+                const closest = add(off, drift, soon), near = len(closest);
+                if (near < 1.5) wanted = add(wanted, unit(near > 0.2 ? closest : off), (1.5 - near) * 7);
             }
             step(body, wanted);
         });
@@ -183,11 +217,11 @@ function simulateDefence(starts, plan, attack, ball, marks) {
     return out;
 }
 
-/** marks[n] is the attacker that defender n (6 + n in the track list) follows. */
-export function simulate(starts, plan, marks) {
+/** marks[n] is the attacker that defender n (6 + n in the track list) follows; react is their reaction time in seconds. */
+export function simulate(starts, plan, marks, react = 0.3) {
     const attack = simulateAttack(starts.slice(0, 6), plan);
     const ball = simulateBall(attack);
-    const defence = simulateDefence(starts.slice(6), plan, attack, ball, marks);
+    const defence = simulateDefence(starts.slice(6), attack, ball, marks, react);
     const frames = [];
     for (let i = 0; i < ball.length; i += SUB) frames.push(i);
     const bake = pick => frames.map(i => [round(i * DT, 1), ...pick(i).map(n => round(n))]);

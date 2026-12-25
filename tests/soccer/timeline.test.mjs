@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { advance, position, ballPosition, drawPitch } from '../../public/soccer/engine.js';
 import { bake } from '../../scripts/bake-soccer.mjs';
+import { assess } from '../../resources/soccer/assess.mjs';
 import { METRES } from '../../resources/soccer/simulate.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../../public/soccer/tactics.json', import.meta.url)));
@@ -90,13 +91,15 @@ test('passes and shots travel at realistic speeds and slow down', () => {
     }
 });
 
-test('no defender is within reach of the ball while it travels', () => {
-    for (const tactic of catalog.tactics) for (const pass of tactic.passes) {
-        for (let time = pass.s; time <= pass.e; time += 0.05) for (let i = 6; i < 12; i++) {
-            if (pass.to === 'goal' && i === 6) continue;
-            const gap = metres(ballPosition(tactic, time), at(tactic, i, time));
-            assert.ok(gap > 1, `${tactic.id}: ${tactic.tracks[i].name} is ${gap.toFixed(2)} m from the ball at ${time.toFixed(2)}s`);
-        }
+test('plays beat defenders who react on their own, whether quickly or slowly', () => {
+    for (const tactic of catalog.tactics) for (const react of [0.2, 0.25, 0.3, 0.35, 0.4]) {
+        const { passes, shot } = assess(bake(tactic, react));
+        const label = `${tactic.id} with ${react}s reactions`;
+        for (const pass of passes) assert.ok(pass.gap > 0.8, `${label}: ${pass.by} cuts out ${pass.pass} at ${pass.s}s`);
+        assert.ok(shot.distance < 12 && shot.angle > 30, `${label}: poor shooting position`);
+        assert.ok(shot.lane > 0.8, `${label}: shot is blocked`);
+        assert.ok(shot.pressure > 1.5, `${label}: shooter is under pressure`);
+        assert.ok(shot.behind >= 3, `${label}: open to a counter-attack`);
     }
 });
 
