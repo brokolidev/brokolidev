@@ -17,8 +17,9 @@
 @section('contents')
 @php
     $catalog = json_decode(file_get_contents(public_path('soccer/tactics.json')), true, 512, JSON_THROW_ON_ERROR);
+    $version = substr(md5(implode('', array_map(fn ($file) => md5_file(public_path("soccer/$file")), ['engine.js', 'library.js', 'library.css']))), 0, 8);
 @endphp
-<link rel="stylesheet" href="{{ asset('soccer/library.css') }}">
+<link rel="stylesheet" href="{{ asset('soccer/library.css') }}?v={{ $version }}">
 <div id="soccer-library" class="fb-shell" data-share-path="/soccer/playbook">
     <header class="fb-heading">
         <div><p class="fb-eyebrow">THE PLAYBOOK</p><h1>Soccer tactics</h1><p class="fb-subtitle">Watch the movement. Understand the timing.</p></div>
@@ -86,5 +87,5 @@
     <noscript><p>Enable JavaScript to play the animation, browse phases, and read the coaching cues.</p></noscript>
 </div>
 <script id="soccer-catalog" type="application/json">{!! json_encode($catalog, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<script type="module" src="{{ asset('soccer/library.js') }}"></script>
+<script type="module" src="{{ asset('soccer/library.js') }}?v={{ $version }}"></script>
 @endsection

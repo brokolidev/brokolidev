@@ -1,4 +1,5 @@
-import { advance, drawPitch } from './engine.js';
+// Reuse this file's ?v= so a cached engine never pairs with a newer library.
+const { advance, drawPitch } = await import(`./engine.js${new URL(import.meta.url).search}`);
 
 const root = document.getElementById('soccer-library');
 const catalog = JSON.parse(document.getElementById('soccer-catalog').textContent);
